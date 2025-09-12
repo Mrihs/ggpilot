@@ -1,3 +1,7 @@
+#Check:   ### 3.4.2 Observe Selected Variables ####################
+## ix_numeric_y not used like is_numeric_x
+
+
 # 1. Preparation ####################
 ## 1.1 Packages ####################
 # Create list of required packages
@@ -1188,7 +1192,7 @@ ui <- tagList(
                                               label = tr("text.legend"), 
                                               value = "", 
                                               placeholder = tr("text.legend_placeholder"))
-                                    ),
+                   ),
                    
                    
                    
@@ -1556,10 +1560,10 @@ ui <- tagList(
                                              h3(span(id = "download_code_hdr", tr("download.r_code"))),
                                              # Create a download button to download r-code
                                              downloadButton("downloadCode", label = span(id = "download_code_btn", tr("download.download_code")))
-                                             )
                                       )
                                     )
-                   ),
+                   )
+      ),
       
       
       
@@ -1626,52 +1630,51 @@ server <- function(input, output, session) {
   
   
   
-  ## 3.1 Define reactive Values ####################
-  # Create reactive Value for active Tab
+  ## 3.1 Define Reactive Values ####################
+  # Create reactive value for active Tab
   activeTab <- reactiveVal("data")
-  # Create reactive Value for active Plot
+  # Create reactive value for active Plot
   activePlot <- reactiveVal("data")
-  # Variable to observe whether options for barplots should be shown
+  # Create reactive variable to observe whether options for barplots should be shown
   show_barplot_options <- reactiveVal(value = FALSE)
-  # Variable to observe whether options for lineplots should be shown
+  # Create reactive variable to observe whether options for lineplots should be shown
   show_linepolot_options <- reactiveVal(value = FALSE)
-  # Variable to observe whether options for errorbars should be shown
+  # Create reactive variable to observe whether options for errorbars should be shown
   show_errorbar_options <- reactiveVal(value = FALSE)
-  # Variable to observe whether options for scatterplots should be shown
+  # Create reactive variable to observe whether options for scatterplots should be shown
   show_scatter_options <- reactiveVal(value = FALSE)
-  # Variable to check wether x-variable is numeric
+  # Create reactive variable to check wether x-variable is numeric
   is_numeric_x <- reactiveVal(NULL)
-  # Variable to check wether y-variable is numeric
+  # Creative reactive variable to check wether y-variable is numeric
   is_numeric_y <- reactiveVal(value = NA)
-  # Variable to check wether grouping-variable is numeric
+  # Create reactive variable to check wether grouping-variable is numeric
   is_numeric_group <- reactiveVal(value = NA)
-  # Variable to check wether facet-column-variable is numeric
+  # Create reactive variable to check wether facet-column-variable is numeric
   is_numeric_grid_col <- reactiveVal(value = NA)
-  # Variable to check wether facet-row-variable is numeric
+  # Create reactive variable to check wether facet-row-variable is numeric
   is_numeric_grid_row <- reactiveVal(value = NA)
-  # Manual Colors for color palette
-  manual_colors <- reactiveValues(values = list(), count = 0)
-  # Variable to observe whether options for grouping variable should be shown
+  # Create reactive variable to observe whether options for grouping variable should be shown
   show_grouping_options <- reactiveVal(value = FALSE)
-  # Variable to observe whether options for facet variable should be shown
+  # Create reactive variable to observe whether options for facet variable should be shown
   show_facet_options <- reactiveVal(value = FALSE)
-  # Variable to observe whether options for title should be shown
+  # Create reactive variable to observe whether options for title should be shown
   show_title_options <- reactiveVal(value = FALSE)
-  # Variable to contain all selected factor variables
-  Factors <- reactiveValues(values = c(""))
-  # Variable which includes code to change factors
+  # Create reactive variable which includes code to change factors
   factor_code <- reactiveVal(value = "")
-  # Variable which includes code to change x-axis factors
+  # Create reactive variable which includes code to change x-axis factors
   x_factor_code <- reactiveVal(value = "")
-  # Variable which includes code to change y-axis factors
+  # Create reactive variable which includes code to change y-axis factors
   y_factor_code <- reactiveVal(value = "")
-  # Variable which includes code to change grouping factors
+  # Create reactive variable which includes code to change grouping factors
   group_factor_code <- reactiveVal(value = "")
-  # Variable which includes code to change facet-column factors
+  # Create reactive variable which includes code to change facet-column factors
   grid_col_factor_code <- reactiveVal(value = "")
-  # Variable which includes code to change facet-row factors
+  # Create reactive variable which includes code to change facet-row factors
   grid_row_factor_code <- reactiveVal(value = "")
-  
+  # Create reactive vector with manueal colors for color palette
+  manual_colors <- reactiveValues(values = list(), count = 0)
+  # Create reactive vector with selected factor variables
+  Factors <- reactiveValues(values = c(""))
   
   
   
@@ -1684,11 +1687,12 @@ server <- function(input, output, session) {
   
   
   ### 3.2 Update UI ####################
-  ### 3.2.1 Observe buttons for active tab ####################
+  ### 3.2.1 Observe Buttons for Active Tab ####################
   # Make active tab accessible in the UI
   observeEvent(input$activeTab, {
     activeTab(input$activeTab)
   })
+  
   
   
   
@@ -1715,7 +1719,7 @@ server <- function(input, output, session) {
   
   
   
-  ### 3.2.3 Update UI for plot options ####################
+  ### 3.2.3 Update UI for Plot Options ####################
   # Create a list to check whether a plot-type is the active plot
   plot_visibility_map <- list(
     show_barplot_options   = reactive(identical(activePlot(), "Bar")),
@@ -1735,12 +1739,13 @@ server <- function(input, output, session) {
   
   
   
-  
-  ### 3.2.4 Update UI for grouping-variable options ####################
+  ### 3.2.4 Update UI for Grouping-Variable Options ####################
   # Check whether grouping variable is defined
   observeEvent(input$group_var, {
+    # Hide grouping options when no grouping variable is selected
     if(input$group_var == " "){
       show_grouping_options(FALSE)}
+    # Show grouping options when grouping variable is selected
     else{
       show_grouping_options(TRUE)}
   })
@@ -1752,11 +1757,13 @@ server <- function(input, output, session) {
   
   
   
-  ### 3.2.5 Update UI for facet-variable options ####################
+  ### 3.2.5 Update UI for Facet-Variable Options ####################
   # Check whether a facet variable is defined
   observeEvent(list(input$grid_col_var, input$grid_row_var), {
+    # Hide facet options when no facet-variable is selected
     if(input$grid_col_var == " " & input$grid_row_var == " "){
       show_facet_options(FALSE)}
+    # Show facet options when facet-variable is selected
     else{
       show_facet_options(TRUE)}
   })
@@ -1771,8 +1778,10 @@ server <- function(input, output, session) {
   ### 3.2.6 Update UI for title options ####################
   # Check whether a title is defined
   observeEvent(list(input$plot_title, input$plot_subtitle), {
+    # Hide title options when no title is defined
     if(input$plot_title == "" & input$plot_subtitle ==""){
       show_title_options(FALSE)}
+    # Show title options when title is defined
     else{
       show_title_options(TRUE)}
   })
@@ -1800,7 +1809,7 @@ server <- function(input, output, session) {
       ))
       # If input-file is selected
     } else {
-      # Get Input-File
+      # Get input-File
       req(input$file)
       # Get the type of selected file
       file_ext <- tools::file_ext(input$file$name)
@@ -1823,6 +1832,7 @@ server <- function(input, output, session) {
                # Select first object of .RData-File if there is only one object, give error message when multiple objects are in .RData-File
                if (length(objs) == 1) env[[objs[1]]] else stop(tr("error.rdata_multiple"))
              },
+             # Stop if file is of unknown format
              stop(tr("error.unknown_format"))
       )
     }
@@ -1836,14 +1846,18 @@ server <- function(input, output, session) {
   
   
   
+  
   ## 3.4 Update Variables ####################
-  ### 3.4.1 Define list of variables ####################
+  ### 3.4.1 Define List of Variables ####################
+  # Observe data
   observeEvent(data(), {
     # Create a list of all variable-dropdowns
     variable_dropdowns <- c("x_var","y_var","group_var","grid_col_var","grid_row_var")
     # Create a list of all available variables
     cols <- names(data())
+    # Make variable names as characters
     labels <- vapply(cols, localize_placeholder_variables, character(1))
+    # Create a list with all variables for the dropdowns
     variable_options <- setNames(
       c(" ", cols),
       c(tr("variables.none"), labels)
@@ -1857,7 +1871,7 @@ server <- function(input, output, session) {
   
   
   
-  ### 3.4.2 Observe selected variables ####################
+  ### 3.4.2 Observe Selected Variables ####################
   observeEvent(list(input$x_var, input$y_var, input$group_var, input$grid_col_var, input$grid_row_var), {
     # Require additional variables
     req(data())  
@@ -1874,54 +1888,83 @@ server <- function(input, output, session) {
     grid_col_data <- data()[[input$grid_col_var]]
     grid_row_data <- data()[[input$grid_row_var]]
     
-    # Mark if x-axis variable is a factor or character
+    # Mark if x-axis variable is a factor
     if (is.factor(x_data)) {
+      # Get levels of the variable
       Factors$x_values <- levels(x_data)
+      # Mark that variable is not numeric
       is_numeric_x(FALSE)
+      # If variable is of type character
     } else if (is.character(x_data)) {
+      # Create list with all ocuring levels
       Factors$x_values <- unique(x_data)
+      # Mark that variable is not numeric
       is_numeric_x(FALSE)
+      # If variable is neither factor nor of type character
     } else {
+      # Create list of factors with empty value
       Factors$x_values <- c("")
+      # Mark that variable is numeric
       is_numeric_x(TRUE)
     }
     
-    # Mark if y-axis variable is a factor or character
+    # Mark if x-axis variable is a factor
     if (is.factor(y_data)) {
+      # Get levels of the variable
       Factors$y_values <- levels(y_data)
+      # If variable is of type character
     } else if (is.character(y_data)) {
+      # Create list with all ocuring levels
       Factors$y_values <- unique(y_data)
+      # If variable is neither factor nor of type character
     } else {
+      # Create list of factors with empty value
       Factors$y_values <- c("")
     }
     
-    # Mark if grouping variable is a factor or character
+    # Mark if grouping variable is a factor
     if (is.factor(goup_data)) {
+      # Get levels of the variable
       Factors$group_values <- levels(goup_data)
+      # If variable is of type character
     } else if (is.character(goup_data)) {
+      # Create list with all ocuring levels
       Factors$group_values <- unique(goup_data)
+      # If variable is neither factor nor of type character
     } else {
+      # Create list of factors with empty value
       Factors$group_values <- c("")
     }
     
-    # Mark if facet-column variable is a factor or character
+    # Mark if facet-column variable is a factor
     if (is.factor(grid_col_data)) {
+      # Get levels of the variable
       Factors$grid_cols_values <- levels(grid_col_data)
+      # If variable is of type character
     } else if (is.character(grid_col_data)) {
+      # Create list with all ocuring levels
       Factors$grid_cols_values <- unique(grid_col_data)
+      # If variable is neither factor nor of type character
     } else {
+      # Create list of factors with empty value
       Factors$grid_cols_values <- c("")
     }
     
-    # Mark if facet-row variable is a factor or character
+    # Mark if facet-row variable is a factor
     if (is.factor(grid_row_data)) {
+      # Get levels of the variable
       Factors$grid_row_values <- levels(grid_row_data)
+      # If variable is of type character
     } else if (is.character(grid_row_data)) {
+      # Create list with all ocuring levels
       Factors$grid_row_values <- unique(grid_row_data)
+      # If variable is neither factor nor of type character
     } else {
+      # Create list of factors with empty value
       Factors$grid_row_values <- c("")
     }
   })
+  
   
   # Set is_numeric_boolean for each variable-dropdown
   for (pair in list(
@@ -1937,9 +1980,9 @@ server <- function(input, output, session) {
     output[[out]] <- reactive({
       # Get data and the inputs
       req(input[[inp]], data())
-      # get the variable
+      # Get the variable
       this_variable <- data()[[ input[[inp]] ]]
-      # check if variable is factor or character
+      # Check if variable is factor or character
       !(is.factor(this_variable) || is.character(this_variable))
     })
     # Hide the output-variables
@@ -2009,7 +2052,7 @@ server <- function(input, output, session) {
   
   
   
-  ### 3.4.3 Check for changes in factor orders ####################
+  ### 3.4.3 Check for Changes in Factor Orders ####################
   # For all variables
   for (i in c("x","y","group","grid_col","grid_row")) local({
     # Create factor_order_variable for current variable
