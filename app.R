@@ -1178,7 +1178,7 @@ ui <- tagList(
                                               value = "", 
                                               placeholder = tr("text.subtitle_placeholder")),
                                     # Create text input to set the x-axis title                                    
-                                    textInput(inputId = "plot_subtitle", 
+                                    textInput(inputId = "x_axis_title", 
                                               label = tr("text.x_axis"), 
                                               value = "", 
                                               placeholder = tr("text.x_axis_placeholder")),
