@@ -1,7 +1,3 @@
-#Check:   ### 3.4.2 Observe Selected Variables ####################
-## ix_numeric_y not used like is_numeric_x
-
-
 # 1. Preparation ####################
 ## 1.1 Packages ####################
 # Create list of required packages
@@ -343,7 +339,7 @@ ui <- tagList(
     /* Define Buttons when Active */
     .active-btn,
     .active-plot {
-      background-color: #777 !important;  /* oder #808080 */
+      background-color: #777 !important;
       color: #fff !important;
       background-image: none !important;
     }
@@ -385,8 +381,6 @@ ui <- tagList(
       width: 100%;
       margin-top: auto;
       flex-shrink: 0;
-      
-      /* dein bisheriges Styling darf bleiben */
       background: #ffffff;
       border-top: 1px solid #ddd;
       padding: 6px 12px;
@@ -806,7 +800,7 @@ ui <- tagList(
                                     # Create a conditional panel for when a variable is selected
                                     conditionalPanel(condition = "output.is_numeric_x == false",
                                                      # Create a layout for collapse panels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_x_variable_levels", multiple = FALSE, open = NULL,
                                                                 # Create a collapse panel
                                                                 bsCollapsePanel(
                                                                   # Define title of the collapse panel
@@ -823,7 +817,7 @@ ui <- tagList(
                                     # Create a conditional panel for when a variable is selected
                                     conditionalPanel(condition = "output.is_numeric_y == false",
                                                      # Create a layout for collapse panels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_y_variable_levels", multiple = FALSE, open = NULL,
                                                                 # Create a collapse panel
                                                                 bsCollapsePanel(
                                                                   # Define title of the collapse panel
@@ -840,7 +834,7 @@ ui <- tagList(
                                     # Create a conditional panel for when a variable is selected
                                     conditionalPanel(condition =  "output.is_numeric_group == false",
                                                      # Create a layout for collapse panels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_group_variable_levels", multiple = FALSE, open = NULL,
                                                                 # Create a collapse panel
                                                                 bsCollapsePanel(
                                                                   # Define title of the collapse panel
@@ -857,7 +851,7 @@ ui <- tagList(
                                     # Create a conditional panel for when a variable is selected
                                     conditionalPanel(condition =  "output.is_numeric_col == false",
                                                      # Create a layout for collapse panels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_col_variable_levels", multiple = FALSE, open = NULL,
                                                                 # Create a collapse panel
                                                                 bsCollapsePanel(
                                                                   # Define title of the collapse panel
@@ -874,7 +868,7 @@ ui <- tagList(
                                     # Create a conditional panel for when a variable is selected
                                     conditionalPanel(condition =  "output.is_numeric_row == false",
                                                      # Create a layout for collapse panels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_row_variable_levels", multiple = FALSE, open = NULL,
                                                                 # Create a collapse panel
                                                                 bsCollapsePanel(
                                                                   # Define title of the collapse panel
@@ -894,7 +888,7 @@ ui <- tagList(
                    # Define conditional-panel for when plot options tab is selected
                    conditionalPanel(condition = "input.activeTab == 'plot_options'",
                                     # Create a layout for collapse panels
-                                    bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                    bsCollapse(id = "collapse_plot_options", multiple = FALSE, open = NULL,
                                                # Create a collapse panel
                                                bsCollapsePanel(
                                                  # Define title of the collapse panel
@@ -917,7 +911,7 @@ ui <- tagList(
                                     # Define conditional-panel for when grouping options are available
                                     conditionalPanel(condition = "output.show_grouping_options",
                                                      # Create a layout for collapse panels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_color_palette", multiple = FALSE, open = NULL,
                                                                 # Create a collapse panel
                                                                 bsCollapsePanel(
                                                                   # Define title of the collapse panel
@@ -930,17 +924,6 @@ ui <- tagList(
                                                                                   label = tr("options.palette.select"), 
                                                                                   # Choices include translated and technical names
                                                                                   choices = color_palette_choices(),
-                                                                                  # choices = c(special_palette_choices(), "viridis", "viridis - magma", "viridis - plasma", "viridis - inferno",
-                                                                                  #             "viridis - cividis", "viridis - mako", "viridis - rocket", "viridis - turbo",
-                                                                                  #             "Accent", "Blues", "Greens", "Greys", "Oranges", "Paired", "Pastel1",
-                                                                                  #             "Pastel2", "Purples", "Reds", "Set1", "Set2", "Set3", "Spectral",
-                                                                                  #             "grey", "hue", "ordinal", "aas", "bmj", "cosmic", "d3", "flatui",
-                                                                                  #             "frontiers", "futurama", "igv", "jama", "lancet", "locuszoom",
-                                                                                  #             "material", "nejm", "npg", "observable", "rickandmorty", "simpsons", "startrek",
-                                                                                  #             "tron", "uchicago", "ucscgb", "jco", "calc", "canva", "colorblind",
-                                                                                  #             "economist", "excel", "excel_new", "few", "fivethirtyeight", "gdocs",
-                                                                                  #             "hc", "pander", "ptol", "solarized",
-                                                                                  #             "stata", "tableau", "wsj"),
                                                                                   selected = "theme"),
                                                                       # Set UI for individual color palette
                                                                       conditionalPanel(condition = "input.Color_Palette =='custom'",
@@ -979,7 +962,7 @@ ui <- tagList(
                                                      )
                                     ),
                                     # Create a layout for collapse panels
-                                    bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                    bsCollapse(id = "collapse_plot_resolution", multiple = FALSE, open = NULL,
                                                # Create a collapse panel
                                                bsCollapsePanel(
                                                  # Define title of the collapse panel
@@ -1005,7 +988,7 @@ ui <- tagList(
                                                )
                                     ),
                                     # Create a layout for collapse panels
-                                    bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                    bsCollapse(id = "collapse_axis_range", multiple = FALSE, open = NULL,
                                                # Create a collapse panel
                                                bsCollapsePanel(
                                                  # Define title of the collapse panel
@@ -1069,7 +1052,7 @@ ui <- tagList(
                                     # Define conditional-panel for when grouping options are available
                                     conditionalPanel(condition = "output.show_grouping_options",
                                                      # Create a layout for collapse panels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_grouping_options", multiple = FALSE, open = NULL,
                                                                 # Create a collapse panel
                                                                 bsCollapsePanel(
                                                                   # Define title of the collapse panel
@@ -1088,7 +1071,7 @@ ui <- tagList(
                                     # Define conditional-panel for when barplot is selected
                                     conditionalPanel(condition = "output.show_barplot_options",
                                                      # Create a layout for collapse panels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_barplot_options", multiple = FALSE, open = NULL,
                                                                 # Create a collapse panel
                                                                 bsCollapsePanel(
                                                                   # Define title of the collapse panel
@@ -1107,7 +1090,7 @@ ui <- tagList(
                                     # Define conditional-panel for when lineplot is selected
                                     conditionalPanel(condition = "output.show_linepolot_options",
                                                      # Create a layout for collapse panels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_lineplot_options", multiple = FALSE, open = NULL,
                                                                 # Create a collapse panel
                                                                 bsCollapsePanel(
                                                                   # Define title of the collapse panel
@@ -1131,7 +1114,7 @@ ui <- tagList(
                                     # Define conditional-panel for when errorbars are shown
                                     conditionalPanel(condition = "output.show_errorbar_options",
                                                      # Create a layout for collapse panels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_errorbar_options", multiple = FALSE, open = NULL,
                                                                 # Create a collapse panel
                                                                 bsCollapsePanel(
                                                                   # Define title of the collapse panel
@@ -1163,7 +1146,7 @@ ui <- tagList(
                                     # Define conditional-panel for when scatterplot is selected
                                     conditionalPanel(condition = "output.show_scatter_options",
                                                      # Create a layout for collapse panels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_scatterplot_options", multiple = FALSE, open = NULL,
                                                                 # Create a collapse panel
                                                                 bsCollapsePanel(
                                                                   # Define title of the collapse panel
@@ -1182,7 +1165,7 @@ ui <- tagList(
                                     # Define conditional-panel for when barplot is selected
                                     conditionalPanel(condition = "output.show_scatter_options",
                                                      # Create a layout for collapse panels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_regressionline_options", multiple = FALSE, open = NULL,
                                                                 # Create a collapse panel
                                                                 bsCollapsePanel(
                                                                   # Define title of the collapse panel
@@ -1260,7 +1243,7 @@ ui <- tagList(
                                     # Create a conditionalPanel
                                     conditionalPanel(condition = "output.show_title_options",
                                                      # Create a Layout for CollapsePanels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_title_options", multiple = FALSE, open = NULL,
                                                                 bsCollapsePanel(
                                                                   title = BSCollapseArrow(tr("layout.collapse.header"), id = "layout_collapse_header"),
                                                                   div(class = ".collapse_panel-settings",
@@ -1287,10 +1270,9 @@ ui <- tagList(
                                                      )
                                     ),
                                     # Create a Layout for CollapsePanels
-                                    bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                    bsCollapse(id = "collapse_axis_title_options", multiple = FALSE, open = NULL,
                                                bsCollapsePanel(
                                                  title = BSCollapseArrow(tr("layout.collapse.axis.title"), id = "layout_collapse_axis_title"),
-                                                 # title = BSCollapseArrow("Achsen-Überschrift"),
                                                  div(class = ".collapse_panel-settings", 
                                                      # Create a column
                                                      column(6,
@@ -1316,7 +1298,7 @@ ui <- tagList(
                                                )
                                     ),
                                     # Create a Layout for CollapsePanels
-                                    bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                    bsCollapse(id = "collapse_axis_text_options", multiple = FALSE, open = NULL,
                                                bsCollapsePanel(
                                                  title = BSCollapseArrow(tr("layout.collapse.axis.text"), id = "layout_collapse_axis_text"),
                                                  div(class = ".collapse_panel-settings",
@@ -1348,7 +1330,7 @@ ui <- tagList(
                                                )
                                     ),
                                     # Create a Layout for CollapsePanels
-                                    bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                    bsCollapse(id = "collapse_axis_line_options", multiple = FALSE, open = NULL,
                                                bsCollapsePanel(
                                                  title = BSCollapseArrow(tr("layout.collapse.axis.lines"), id = "layout_collapse_axis_lines"),
                                                  div(class = ".collapse_panel-settings",
@@ -1370,7 +1352,7 @@ ui <- tagList(
                                                )
                                     ),
                                     # Create a Layout for CollapsePanels
-                                    bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                    bsCollapse(id = "collapse_axis_ticks_options", multiple = FALSE, open = NULL,
                                                bsCollapsePanel(
                                                  title = BSCollapseArrow(tr("layout.collapse.axis.ticks"), id = "layout_collapse_axis_ticks"),
                                                  div(class = ".collapse_panel-settings",
@@ -1394,7 +1376,7 @@ ui <- tagList(
                                                )
                                     ),
                                     # Create a Layout for CollapsePanels
-                                    bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                    bsCollapse(id = "collapse_major_grid_options", multiple = FALSE, open = NULL,
                                                bsCollapsePanel(
                                                  title = BSCollapseArrow(tr("layout.collapse.major.grid"), id = "layout_collapse_major_grid"),
                                                  div(class = ".collapse_panel-settings",
@@ -1416,7 +1398,7 @@ ui <- tagList(
                                                )
                                     ),
                                     # Create a Layout for CollapsePanels
-                                    bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                    bsCollapse(id = "collapse_minor_grid_options", multiple = FALSE, open = NULL,
                                                bsCollapsePanel(
                                                  title = BSCollapseArrow(tr("layout.collapse.minor.grid"), id = "layout_collapse_minor_grid"),
                                                  div(class = ".collapse_panel-settings",
@@ -1438,7 +1420,7 @@ ui <- tagList(
                                                )
                                     ),
                                     # Create a Layout for CollapsePanels
-                                    bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                    bsCollapse(id = "collapse_background_options", multiple = FALSE, open = NULL,
                                                bsCollapsePanel(
                                                  title = BSCollapseArrow(tr("layout.collapse.background"), id = "layout_collapse_background"),
                                                  div(class = ".collapse_panel-settings",
@@ -1464,7 +1446,7 @@ ui <- tagList(
                                     # Create a conditional panel for group-variable settings
                                     conditionalPanel(condition = "output.show_grouping_options",
                                                      # Create a Layout for CollapsePanels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_legend_options", multiple = FALSE, open = NULL,
                                                                 bsCollapsePanel(
                                                                   title = BSCollapseArrow(tr("layout.collapse.legend"), id = "layout_collapse_legend"),
                                                                   div(class = ".collapse_panel-settings",
@@ -1492,7 +1474,7 @@ ui <- tagList(
                                                                 )
                                                      ),
                                                      # Create a Layout for CollapsePanels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapselegend_background_options", multiple = FALSE, open = NULL,
                                                                 bsCollapsePanel(
                                                                   title = BSCollapseArrow(tr("layout.collapse.legend.background"), id = "layout_collapse_legend_background"),
                                                                   div(class = ".collapse_panel-settings",
@@ -1508,7 +1490,7 @@ ui <- tagList(
                                                                 )
                                                      ),
                                                      # Create a Layout for CollapsePanels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_legend_position_options", multiple = FALSE, open = NULL,
                                                                 bsCollapsePanel(
                                                                   title = BSCollapseArrow(tr("layout.collapse.legend.options"), id = "layout_collapse_legend_options"),
                                                                   div(class = ".collapse_panel-settings",
@@ -1535,7 +1517,7 @@ ui <- tagList(
                                     # Create a conditional panel for facet-settings
                                     conditionalPanel(condition = "output.show_facet_options",
                                                      # Create a Layout for CollapsePanels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_grid_options", multiple = FALSE, open = NULL,
                                                                 bsCollapsePanel(
                                                                   title = BSCollapseArrow(tr("layout.collapse.facets.background"), id = "layout_collapse_facets_background"),
                                                                   div(class = ".collapse_panel-settings",
@@ -1559,7 +1541,7 @@ ui <- tagList(
                                                                 )
                                                      ),
                                                      # Create a Layout for CollapsePanels
-                                                     bsCollapse(id = "collapseExample", multiple = FALSE, open = NULL,
+                                                     bsCollapse(id = "collapse_grid_text_options", multiple = FALSE, open = NULL,
                                                                 bsCollapsePanel(
                                                                   title = BSCollapseArrow(tr("layout.collapse.facets.text"), id = "layout_collapse_facets_text"),
                                                                   div(class = ".collapse_panel-settings",
@@ -1968,14 +1950,20 @@ server <- function(input, output, session) {
     if (is.factor(y_data)) {
       # Get levels of the variable
       Factors$y_values <- levels(y_data)
+      # Mark that variable is not numeric
+      is_numeric_y(FALSE)
       # If variable is of type character
     } else if (is.character(y_data)) {
       # Create list with all ocuring levels
       Factors$y_values <- unique(y_data)
+      # Mark that variable is not numeric
+      is_numeric_y(FALSE)
       # If variable is neither factor nor of type character
     } else {
       # Create list of factors with empty value
       Factors$y_values <- c("")
+      # Mark that variable is numeric
+      is_numeric_y(TRUE)
     }
     
     # Mark if grouping variable is a factor
@@ -3928,7 +3916,7 @@ server <- function(input, output, session) {
       # Save df for creating plot
       df <- data()
       
-      # Rund factor code if defined
+      # Run factor code if defined
       if (!is.null(factor_code()) && factor_code() != "") {
         eval(parse(text = factor_code()))
       }
@@ -4033,7 +4021,6 @@ server <- function(input, output, session) {
       ),
       div(
         class = "right-tools",
-        # neuer runder Info-Button
         actionLink(
           inputId = "info_btn",
           label   = icon("info-circle"),
