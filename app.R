@@ -123,35 +123,35 @@ tr_html <- function(key) {
 # Function to serialise translation of dropdowns for font
 font_choices <- function() setNames(
   # Set default options
-  c("Gemäss Theme","Sans Serife","Serife","Monospace"),
+  c("theme","sans","serif","mono"),
   # Set keys for options-translation
   c(tr("options.font.theme"), tr("options.font.sans"), tr("options.font.serif"), tr("options.font.mono"))
 )
 # Function to serialise translation of dropdowns for face
 face_choices <- function() setNames(
   # Set default options
-  c("Gemäss Theme","Normal","Fett","Kursiv","Fett & Kursiv"),
+  c("theme", "plain", "bold", "italic", "bolditalic"),
   # Set keys for options-translation
   c(tr("face.theme"), tr("face.plain"), tr("face.bold"), tr("face.italic"), tr("face.bolditalic"))
 )
 # Function to serialise translation of dropdowns for horicontal alignment
 align_h_choices <- function() setNames(
   # Set default options
-  c("Gemäss Theme","Linksbündig","Mittig","Rechtsbündig"),
+  c("theme", "left", "center", "right"),
   # Set keys for options-translation
   c(tr("align.theme"), tr("align.left"), tr("align.center"), tr("align.right"))
 )
 # Function to serialise translation of dropdowns for vertical alignment
 align_v_choices <- function() setNames(
   # Set default options
-  c("Gemäss Theme","Unten","Mittig","Oben"),
+  c("theme", "bottom", "center", "top"),
   # Set keys for options-translation
   c(tr("align.theme"), tr("align.bottom"), tr("align.center"), tr("align.top"))
 )
 # Function to serialise translation of dropdowns for linetype
 linetype_choices_all <- function() setNames(
   # Set default options
-  c("Gemäss Theme","Keine","Solide","Gestrichelt","Gepunkted","Punktgestrichelt","Langgestrichen","Doppelt gestrichelt"),
+  c("theme", "blank", "solid", "dashed", "dotted", "dotdash", "longdash", "twodash"),
   # Set keys for options-translation
   c(tr("options.linetype.theme"), tr("options.linetype.none"), tr("options.linetype.solid"),
     tr("options.linetype.dashed"), tr("options.linetype.dotted"),
@@ -161,7 +161,7 @@ linetype_choices_all <- function() setNames(
 # Function to serialise translation of dropdowns for legend position
 legend_pos_choices <- function() setNames(
   # Set default options
-  c("Gemäss Theme","Keine","Rechts","Links","Oben","Unten","Im Plot"),
+  c("theme", "none", "right", "left", "top", "bottom", "inside"),
   # Set keys for options-translation  
   c(tr("options.position.theme"), tr("options.position.none"), tr("options.position.right"),
     tr("options.position.left"), tr("options.position.top"),
@@ -170,7 +170,7 @@ legend_pos_choices <- function() setNames(
 # Function to serialise translation of dropdowns for legend text position
 legend_text_pos_choices <- function() setNames(
   # Set default options
-  c("Gemäss Theme","Oben","Unten","Links","Rechts"),
+  c("theme", "top", "bottom", "left", "right"),
   # Set keys for options-translation  
   c(tr("options.position.theme"), tr("options.position.top"),
     tr("options.position.bottom"), tr("options.position.left"), tr("options.position.right"))
@@ -178,11 +178,77 @@ legend_text_pos_choices <- function() setNames(
 # Function to serialise translation of dropdowns for legend direction
 legend_dir_choices <- function() setNames(
   # Set default options
-  c("Gemäss Theme","Vertikal","Horizontal"),
+  c("theme", "vertical", "horizontal"),
   # Set keys for options-translation
   c(tr("options.position.alignment.theme"), tr("options.position.alignment.vertical"),
     tr("options.position.alignment.horicontal"))
 )
+# Function to serialise translation of dropdowns for color palette target options
+palette_target_choices <- function() setNames(
+  # Set default options
+  c("fill", "color", "both"),
+  # Set keys for options-translation
+  c(tr("options.palette.target.fill"), tr("options.palette.target.line"),tr("options.palette.target.both"))
+)
+# Function to serialise translation of errorbar options
+error_type_choices <- function() setNames(
+  # Set default options
+  c("none", "mean_sdl", "mean_cl_normal", "mean_se"),
+  # Set keys for options-translation
+  c(tr("options.errorbar.none"), tr("options.errorbar.sd"), tr("options.errorbar.ci"), tr("options.errorbar.se"))
+)
+# Function to serialise translation of linetype options
+linetype_choices <- function() setNames(
+  # Set default options
+  c("solid", "dashed", "dotted", "dotdash", "longdash", "twodash"),
+  # Set keys for options-translation
+  c(tr("options.linetype.solid"), tr("options.linetype.dashed"), tr("options.linetype.dotted"),
+    tr("options.linetype.pointdash"), tr("options.linetype.longdash"), tr("options.linetype.twodash"))
+)
+# Function to serialise translation of dropdowns for color palette
+special_palette_choices <- function() setNames(
+  # Set default options
+  c("theme", "custom"),
+  # Set keys for options-translation
+  c(tr("options.palette.theme"), tr("options.palette.custom"))
+)
+# Set list of available color pallettes
+technical_palette_choices <- c("viridis", "viridis - magma", "viridis - plasma", "viridis - inferno",
+            "viridis - cividis", "viridis - mako", "viridis - rocket", "viridis - turbo",
+            "Accent", "Blues", "Greens", "Greys", "Oranges", "Paired", "Pastel1",
+            "Pastel2", "Purples", "Reds", "Set1", "Set2", "Set3", "Spectral",
+            "grey", "hue", "ordinal", "aas", "bmj", "cosmic", "d3", "flatui",
+            "frontiers", "futurama", "igv", "jama", "lancet", "locuszoom",
+            "material", "nejm", "npg", "observable", "rickandmorty", "simpsons", "startrek",
+            "tron", "uchicago", "ucscgb", "jco", "calc", "canva", "colorblind",
+            "economist", "excel", "excel_new", "few", "fivethirtyeight", "gdocs",
+            "hc", "pander", "ptol", "solarized", "stata", "tableau", "wsj")
+# Function to serialise translation of dropdowns for all color palette options
+color_palette_choices <- function() {
+  c(special_palette_choices(), technical_palette_choices)
+}
+# Function to convert internal horizontal alignment to hjust
+set_hjust <- function(value) {
+  # Return the matching hjust value
+  switch(value,
+    # Map values
+    "left" = 0,
+    "center" = 0.5,
+    "right" = 1,
+    # Return a defensive centered value
+    0.5)}
+# Function to convert internal horizontal alignment to vjust
+set_vjust <- function(value) {
+  # Return the matching hjust value
+  switch(value,
+         # Map values
+         "bottom" = 0,
+         "center" = 0.5,
+         "top" = 1,
+         # Return a defensive centered value
+         0.5)}
+
+
 
 
 
@@ -194,7 +260,6 @@ localize_placeholder_variables <- function(x) {
   if (x == "Placeholder_X") return(tr("variables.placeholder_x"))
   # Replace placeholder_y with the associated key
   if (x == "Placeholder_Y") return(tr("variables.placeholder_y"))
-  
 }
 
 
@@ -529,7 +594,7 @@ ui <- tagList(
                       ), 
                       # Define HTML
                       HTML('<span style="font-size: 64px;; margin-left: 20px;">ggpilot</span>'),
-                      style = "white-space: nowrap;" # kein Zeilenumbruch
+                      style = "white-space: nowrap;"
                     ),
                     # Set window title
                     windowTitle = "ggpilot")),
@@ -863,20 +928,22 @@ ui <- tagList(
                                                                       # Create dropdown for color palettes
                                                                       selectInput(inputId = "Color_Palette", 
                                                                                   label = tr("options.palette.select"), 
-                                                                                  choices = c("Gemäss Theme", "Eigene Farbpalette erstellen", "viridis", "viridis - magma", "viridis - plasma", "viridis - inferno",
-                                                                                              "viridis - cividis", "viridis - mako", "viridis - rocket", "viridis - turbo",
-                                                                                              "Accent", "Blues", "Greens", "Greys", "Oranges", "Paired", "Pastel1", 
-                                                                                              "Pastel2", "Purples", "Reds", "Set1", "Set2", "Set3", "Spectral", 
-                                                                                              "grey", "hue", "ordinal", "aas", "bmj", "cosmic", "d3", "flatui", 
-                                                                                              "frontiers", "futurama", "igv", "jama", "lancet", "locuszoom", 
-                                                                                              "material", "nejm", "npg", "observable", "rickandmorty", "simpsons", "startrek", 
-                                                                                              "tron", "uchicago", "ucscgb", "jco", "calc", "canva", "colorblind", 
-                                                                                              "economist", "excel", "excel_new", "few", "fivethirtyeight", "gdocs", 
-                                                                                              "hc", "pander", "ptol", "solarized", 
-                                                                                              "stata", "tableau", "wsj"),
-                                                                                  selected = "Gemäss Theme"),
+                                                                                  # Choices include translated and technical names
+                                                                                  choices = color_palette_choices(),
+                                                                                  # choices = c(special_palette_choices(), "viridis", "viridis - magma", "viridis - plasma", "viridis - inferno",
+                                                                                  #             "viridis - cividis", "viridis - mako", "viridis - rocket", "viridis - turbo",
+                                                                                  #             "Accent", "Blues", "Greens", "Greys", "Oranges", "Paired", "Pastel1",
+                                                                                  #             "Pastel2", "Purples", "Reds", "Set1", "Set2", "Set3", "Spectral",
+                                                                                  #             "grey", "hue", "ordinal", "aas", "bmj", "cosmic", "d3", "flatui",
+                                                                                  #             "frontiers", "futurama", "igv", "jama", "lancet", "locuszoom",
+                                                                                  #             "material", "nejm", "npg", "observable", "rickandmorty", "simpsons", "startrek",
+                                                                                  #             "tron", "uchicago", "ucscgb", "jco", "calc", "canva", "colorblind",
+                                                                                  #             "economist", "excel", "excel_new", "few", "fivethirtyeight", "gdocs",
+                                                                                  #             "hc", "pander", "ptol", "solarized",
+                                                                                  #             "stata", "tableau", "wsj"),
+                                                                                  selected = "theme"),
                                                                       # Set UI for individual color palette
-                                                                      conditionalPanel(condition = "input.Color_Palette =='Eigene Farbpalette erstellen'",
+                                                                      conditionalPanel(condition = "input.Color_Palette =='custom'",
                                                                                        # Creat button to add new color
                                                                                        actionButton("add", tr("options.custom.colorpalette.add")),
                                                                                        # Creat button to remove color
@@ -905,9 +972,8 @@ ui <- tagList(
                                                                       # Create dropdown for color palette target
                                                                       selectInput(inputId = "color_palette_target", 
                                                                                   label = tr("options.palette.apply_to"),
-                                                                                  choices = setNames(c("Füllung", "Linien", "Füllung und Linien"),
-                                                                                                     c(tr("options.palette.target.fill"),tr("options.palette.target.line"),tr("options.palette.target.both"))),
-                                                                                  selected = "Füllung")
+                                                                                  choices = palette_target_choices(),
+                                                                                  selected = "fill")
                                                                   )
                                                                 )
                                                      )
@@ -1052,10 +1118,8 @@ ui <- tagList(
                                                                       # Create dropdown to select linetype of line-plots
                                                                       selectInput(inputId = "lineplot_line_type", 
                                                                                   label = tr("options.linetype"), 
-                                                                                  choices = setNames(c("Solide","Gestrichelt","Gepunkted","Punktgestrichelt","Langgestrichen","Doppelt gestrichelt"),
-                                                                                                     c(tr("options.linetype.solid"), tr("options.linetype.dashed"), tr("options.linetype.dotted"),
-                                                                                                       tr("options.linetype.pointdash"), tr("options.linetype.longdash"), tr("options.linetype.twodash"))),
-                                                                                  selected = "Solide"),                                                                    
+                                                                                  choices = linetype_choices(),
+                                                                                  selected = "solid"),                                                                    
                                                                       # Create input to define linewidth of line-plots
                                                                       numericInput(inputId = "lineplot_width", 
                                                                                    label = tr("options.lineplot.width"), 
@@ -1078,14 +1142,8 @@ ui <- tagList(
                                                                       # Create dropdown to select unit of error-bars
                                                                       selectInput(inputId = "error_type", 
                                                                                   label = tr("options.errorbar.unit"),
-                                                                                  choices = setNames(c("Keiner","Standardabweichung","Konfidenzintervall","Standardfehler"),
-                                                                                                     # Tranlsate the options
-                                                                                                     c(tr("options.errorbar.none"),
-                                                                                                       tr("options.errorbar.sd"),
-                                                                                                       tr("options.errorbar.ci"),
-                                                                                                       tr("options.errorbar.se"))),
-                                                                                  # choices = c("Keiner", "Standardabweichung", "Konfidenzintervall", "Standardfehler"), 
-                                                                                  selected = "Standardabweichung"),
+                                                                                  choices = error_type_choices(),
+                                                                                  selected = "mean_sdl"),
                                                                       # Create numeric input for number of errorbar units
                                                                       numericInput(inputId = "error_mult", 
                                                                                    label = tr("options.errorbar.mult"), 
@@ -1115,7 +1173,7 @@ ui <- tagList(
                                                                   div(class = ".collapse_panel-settings",
                                                                       # Create numeric input to set size of points in scatterplot
                                                                       numericInput(inputId = "scatterpoint_size", 
-                                                                                   label = "options.scatterpoint.size", 
+                                                                                   label = tr("options.scatterpoint.size"),
                                                                                    min = 0, step = .1, value = ""),
                                                                   )
                                                                 )
@@ -1142,10 +1200,8 @@ ui <- tagList(
                                                                                    # Create dropdown to set line-type of regressionline
                                                                                    selectInput(inputId = "scater_line_type", 
                                                                                                label = tr("options.linetype"), 
-                                                                                               choices = setNames(c("Solide","Gestrichelt","Gepunkted","Punktgestrichelt","Langgestrichen","Doppelt gestrichelt"),
-                                                                                                                  c(tr("options.linetype.solid"), tr("options.linetype.dashed"), tr("options.linetype.dotted"),
-                                                                                                                    tr("options.linetype.pointdash"), tr("options.linetype.longdash"), tr("options.linetype.twodash"))),
-                                                                                               selected = "Solide"),
+                                                                                               choices = linetype_choices(),
+                                                                                               selected = "solid"),
                                                                                    # Create numeric input to set linesize of regressionline
                                                                                    numericInput(inputId = "scater_line_size", 
                                                                                                 label = tr("options.linewidth"), 
@@ -1211,20 +1267,20 @@ ui <- tagList(
                                                                       column(6,
                                                                              h3(span(id = "layout_h3_title", tr("layout.h3.title"))),
                                                                              # Layout-Options for the Title
-                                                                             selectInput(inputId = "Title_Font", label = tr("label.font"), choices = font_choices(), selected = "Gemäss Theme"),
-                                                                             selectInput(inputId = "Title_Face", label = tr("label.face"), choices = face_choices(), selected = "Gemäss Theme"),
+                                                                             selectInput(inputId = "Title_Font", label = tr("label.font"), choices = font_choices(), selected = "theme"),
+                                                                             selectInput(inputId = "Title_Face", label = tr("label.face"), choices = face_choices(), selected = "theme"),
                                                                              textInput(inputId = "Title_Color", label = tr("label.color"), value = "", placeholder = tr("placeholder.color")),
                                                                              numericInput(inputId = "Title_Size", label = tr("label.size"), min = 0, max = 96, step = 0.1, value = NA),
-                                                                             selectInput(inputId = "Title_Alignment", label = tr("label.align"), choices = align_h_choices(), selected = "Gemäss Theme")
+                                                                             selectInput(inputId = "Title_Alignment", label = tr("label.align"), choices = align_h_choices(), selected = "theme")
                                                                       ),
                                                                       column(6,
                                                                              h3(span(id = "layout_h3_subtitle", tr("layout.h3.subtitle"))),
                                                                              # Layout-Options for the Subtitle
-                                                                             selectInput(inputId = "Subtitle_Font", label = tr("label.font"), choices = font_choices(), selected = "Gemäss Theme"),
-                                                                             selectInput(inputId = "Subtitle_Face", label = tr("label.face"), choices = face_choices(), selected = "Gemäss Theme"),
+                                                                             selectInput(inputId = "Subtitle_Font", label = tr("label.font"), choices = font_choices(), selected = "theme"),
+                                                                             selectInput(inputId = "Subtitle_Face", label = tr("label.face"), choices = face_choices(), selected = "theme"),
                                                                              textInput(inputId = "Subtitle_Color", label = tr("label.color"), value = "", placeholder = tr("placeholder.color")),
                                                                              numericInput(inputId = "Subtitle_Size", label = tr("label.size"), min = 0, max = 96, step = 0.1, value = NA),
-                                                                             selectInput(inputId = "Subtitle_Alignment", label = tr("label.align"), choices = align_h_choices(), selected = "Gemäss Theme")
+                                                                             selectInput(inputId = "Subtitle_Alignment", label = tr("label.align"), choices = align_h_choices(), selected = "theme")
                                                                       )
                                                                   )
                                                                 )
@@ -1240,21 +1296,21 @@ ui <- tagList(
                                                      column(6,
                                                             h3(span(id = "layout_h3_title_xaxis", tr("layout.h3.xaxis"))),
                                                             # Text-Input for the X-Axis-Title
-                                                            selectInput(inputId = "X_Axis_Title_Font", label = tr("label.font"), choices = font_choices(), selected = "Gemäss Theme"),
-                                                            selectInput(inputId = "X_Axis_Title_Face", label = tr("label.face"), choices = face_choices(), selected = "Gemäss Theme"),
+                                                            selectInput(inputId = "X_Axis_Title_Font", label = tr("label.font"), choices = font_choices(), selected = "theme"),
+                                                            selectInput(inputId = "X_Axis_Title_Face", label = tr("label.face"), choices = face_choices(), selected = "theme"),
                                                             textInput(inputId = "X_Axis_Title_Color", label = tr("label.color"), value = "", placeholder = tr("placeholder.color")),
                                                             numericInput(inputId = "X_Axis_Title_Size", label = tr("label.size"), min = 0, max = 96, step = 0.1, value = NA),
-                                                            selectInput(inputId = "X_Axis_Title_Alignment", label = tr("label.align"), choices = align_h_choices(), selected = "Gemäss Theme")
+                                                            selectInput(inputId = "X_Axis_Title_Alignment", label = tr("label.align"), choices = align_h_choices(), selected = "theme")
                                                      ),
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_title_yaxis", tr("layout.h3.yaxis"))),
                                                             # Text-Input for the Y-Axis-Title
-                                                            selectInput(inputId = "Y_Axis_Title_Font", label = tr("label.font"), choices = font_choices(), selected = "Gemäss Theme"),
-                                                            selectInput(inputId = "Y_Axis_Title_Face", label = tr("label.face"), choices = face_choices(), selected = "Gemäss Theme"),
+                                                            selectInput(inputId = "Y_Axis_Title_Font", label = tr("label.font"), choices = font_choices(), selected = "theme"),
+                                                            selectInput(inputId = "Y_Axis_Title_Face", label = tr("label.face"), choices = face_choices(), selected = "theme"),
                                                             textInput(inputId = "Y_Axis_Title_Color", label = tr("label.color"), value = "", placeholder = tr("placeholder.color")),
                                                             numericInput(inputId = "Y_Axis_Title_Size", label = tr("label.size"), min = 0, max = 96, step = 0.1, value = NA),
-                                                            selectInput(inputId = "Y_Axis_Title_Alignment", label = tr("label.align"), choices = align_h_choices(), selected = "Gemäss Theme")
+                                                            selectInput(inputId = "Y_Axis_Title_Alignment", label = tr("label.align"), choices = align_h_choices(), selected = "theme")
                                                      )
                                                  )
                                                )
@@ -1268,25 +1324,25 @@ ui <- tagList(
                                                      column(6,
                                                             h3(span(id = "layout_h3_xaxis_text", tr("layout.h3.xaxis"))),
                                                             # Text-Input for the X-Axis Label
-                                                            selectInput(inputId = "Axis_X_Text_Font", label = tr("label.font"), choices = font_choices(), selected = "Gemäss Theme"),
-                                                            selectInput(inputId = "Axis_X_Text_Face", label = tr("label.face"), choices = face_choices(), selected = "Gemäss Theme"),
+                                                            selectInput(inputId = "Axis_X_Text_Font", label = tr("label.font"), choices = font_choices(), selected = "theme"),
+                                                            selectInput(inputId = "Axis_X_Text_Face", label = tr("label.face"), choices = face_choices(), selected = "theme"),
                                                             textInput(inputId = "Axis_X_Text_Color", label = tr("label.color"), value = "", placeholder = tr("placeholder.color")),
                                                             numericInput(inputId = "Axis_X_Text_Size", label = tr("label.size"), min = 0, max = 96, step = 0.1, value = NA),
                                                             numericInput(inputId = "Axis_X_Text_Rotation", label = tr("label.rotation"), min = 0, max = 360, step = 1, value = NA),
-                                                            selectInput(inputId = "Axis_X_Text_H_Alignment", label = tr("label.align.h"), choices = align_h_choices(), selected = "Gemäss Theme"),
-                                                            selectInput(inputId = "Axis_X_Text_V_Alignment", label = tr("label.align.h"), choices = align_h_choices(), selected = "Gemäss Theme")
+                                                            selectInput(inputId = "Axis_X_Text_H_Alignment", label = tr("label.align.h"), choices = align_h_choices(), selected = "theme"),
+                                                            selectInput(inputId = "Axis_X_Text_V_Alignment", label = tr("label.align.v"), choices = align_v_choices(), selected = "theme")
                                                      ),
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_yaxis_text", tr("layout.h3.yaxis"))),
                                                             # Text-Input for the Y-Axis Label
-                                                            selectInput(inputId = "Axis_Y_Text_Font", label = tr("label.font"), choices = font_choices(), selected = "Gemäss Theme"),
-                                                            selectInput(inputId = "Axis_Y_Text_Face", label = tr("label.face"), choices = face_choices(), selected = "Gemäss Theme"),
+                                                            selectInput(inputId = "Axis_Y_Text_Font", label = tr("label.font"), choices = font_choices(), selected = "theme"),
+                                                            selectInput(inputId = "Axis_Y_Text_Face", label = tr("label.face"), choices = face_choices(), selected = "theme"),
                                                             textInput(inputId = "Axis_Y_Text_Color", label = tr("label.color"), value = "", placeholder = tr("placeholder.color")),
                                                             numericInput(inputId = "Axis_Y_Text_Size", label = tr("label.size"), min = 0, max = 96, step = 0.1, value = NA),
                                                             numericInput(inputId = "Axis_Y_Text_Rotation", label = tr("label.rotation"), min = 0, max = 360, step = 1, value = NA),
-                                                            selectInput(inputId = "Axis_Y_Text_H_Alignment", label = tr("label.align.h"), choices = align_h_choices(), selected = "Gemäss Theme"),
-                                                            selectInput(inputId = "Axis_Y_Text_V_Alignment", label = tr("label.align.v"), choices = align_v_choices(), selected = "Gemäss Theme")
+                                                            selectInput(inputId = "Axis_Y_Text_H_Alignment", label = tr("label.align.h"), choices = align_h_choices(), selected = "theme"),
+                                                            selectInput(inputId = "Axis_Y_Text_V_Alignment", label = tr("label.align.v"), choices = align_v_choices(), selected = "theme")
                                                      )
                                                  )
                                                )
@@ -1299,14 +1355,14 @@ ui <- tagList(
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_xaxis_lines", tr("layout.h3.xaxis"))),
-                                                            selectInput(inputId = "Axis_X_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "Gemäss Theme"),
+                                                            selectInput(inputId = "Axis_X_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "theme"),
                                                             numericInput(inputId = "Axis_X_Size", label = tr("options.linewidth"), min = 0, max = 50, step = 0.1, value = NA),
                                                             textInput(inputId = "Axis_X_Color", label = tr("options.linecolor"), value = "", placeholder = tr("placeholder.color"))
                                                      ),
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_yaxis_lines", tr("layout.h3.yaxis"))),
-                                                            selectInput(inputId = "Axis_Y_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "Gemäss Theme"),
+                                                            selectInput(inputId = "Axis_Y_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "theme"),
                                                             numericInput(inputId = "Axis_Y_Size", label = tr("options.linewidth"), min = 0, max = 50, step = 0.1, value = NA),
                                                             textInput(inputId = "Axis_Y_Color", label = tr("options.linecolor"), value = "", placeholder = tr("placeholder.color"))
                                                      )
@@ -1321,7 +1377,7 @@ ui <- tagList(
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_xaxis_ticks", tr("layout.h3.xaxis"))),
-                                                            selectInput(inputId = "Axis_X_Ticks_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "Gemäss Theme"),
+                                                            selectInput(inputId = "Axis_X_Ticks_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "theme"),
                                                             numericInput(inputId = "Axis_X_Ticks_Size", label = tr("options.linewidth"), min = 0, max = 50, step = 0.1, value = NA),
                                                             textInput(inputId = "Axis_X_Ticks_Color", label = tr("options.linecolor"), value = "", placeholder = tr("placeholder.color")),
                                                             numericInput(inputId = "Axis_X_Ticks_Length", label = tr("options.linelength"), min = 0, max = 50, step = 0.1, value = NA)
@@ -1329,7 +1385,7 @@ ui <- tagList(
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_yaxis_ticks", tr("layout.h3.yaxis"))),
-                                                            selectInput(inputId = "Axis_Y_Ticks_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "Gemäss Theme"),
+                                                            selectInput(inputId = "Axis_Y_Ticks_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "theme"),
                                                             numericInput(inputId = "Axis_Y_Ticks_Size", label = tr("options.linewidth"), min = 0, max = 50, step = 0.1, value = NA),
                                                             textInput(inputId = "Axis_Y_Ticks_Color", label = tr("options.linecolor"), value = "", placeholder = tr("placeholder.color")),
                                                             numericInput(inputId = "Axis_Y_Ticks_Length", label = tr("options.linelength"), min = 0, max = 50, step = 0.1, value = NA)
@@ -1345,15 +1401,15 @@ ui <- tagList(
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_xaxis_major_grid", tr("layout.h3.xaxis"))),
-                                                            selectInput(inputId = "Major_Grid_X_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "Gemäss Theme"),
+                                                            selectInput(inputId = "Major_Grid_X_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "theme"),
                                                             numericInput(inputId = "Major_Grid_X_Size", label = tr("options.linewidth"), min = 0, max = 50, step = 0.1, value = NA),
                                                             textInput(inputId = "Major_Grid_X_Color", label = tr("options.linecolor"), value = "", placeholder = tr("placeholder.color"))
                                                      ),
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_yaxis_major_grid", tr("layout.h3.yaxis"))),
-                                                            selectInput(inputId = "Major_Grid_Y_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "Gemäss Theme"),
-                                                            numericInput(inputId = "Major_Grid_Y_Size", label = "Linien-Grösse", min = 0, max = 50, step = 0.1, value = NA),
+                                                            selectInput(inputId = "Major_Grid_Y_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "theme"),
+                                                            numericInput(inputId = "Major_Grid_Y_Size", label = tr("options.linewidth"), min = 0, max = 50, step = 0.1, value = NA),
                                                             textInput(inputId = "Major_Grid_Y_Color", label = tr("options.linecolor"), value = "", placeholder = tr("placeholder.color"))
                                                      )
                                                  )
@@ -1367,14 +1423,14 @@ ui <- tagList(
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_xaxis_minor_grid", tr("layout.h3.xaxis"))),
-                                                            selectInput(inputId = "Minor_Grid_X_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "Gemäss Theme"),
+                                                            selectInput(inputId = "Minor_Grid_X_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "theme"),
                                                             numericInput(inputId = "Minor_Grid_X_Size", label = tr("options.linewidth"), min = 0, max = 50, step = 0.1, value = NA),
                                                             textInput(inputId = "Minor_Grid_X_Color", label = tr("options.linecolor"), value = "", placeholder = tr("placeholder.color"))
                                                      ),
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_yaxis_minor_grid", tr("layout.h3.yaxis"))),
-                                                            selectInput(inputId = "Minor_Grid_Y_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "Gemäss Theme"),
+                                                            selectInput(inputId = "Minor_Grid_Y_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "theme"),
                                                             numericInput(inputId = "Minor_Grid_Y_Size", label = tr("options.linewidth"), min = 0, max = 50, step = 0.1, value = NA),
                                                             textInput(inputId = "Minor_Grid_Y_Color", label = tr("options.linecolor"), value = "", placeholder = tr("placeholder.color"))
                                                      )
@@ -1390,7 +1446,7 @@ ui <- tagList(
                                                      column(6,
                                                             h3(span(id = "layout_h3_plot", tr("layout.h3.plot"))),
                                                             textInput(inputId = "Plot_Background_Color", label = tr("options.background.color"),   value = "", placeholder = tr("placeholder.color")),
-                                                            selectInput(inputId = "Plot_Background_Linetype", label = tr("options.linetype"),  choices = linetype_choices_all(), selected = "Gemäss Theme"),
+                                                            selectInput(inputId = "Plot_Background_Linetype", label = tr("options.linetype"),  choices = linetype_choices_all(), selected = "theme"),
                                                             numericInput(inputId = "Plot_Background_Size", label = tr("options.linewidth"), min = 0, max = 50, step = 0.1, value = NA),
                                                             textInput(inputId = "Plot_Background_Line_Color", label = tr("options.linecolor"), value = "", placeholder = tr("placeholder.color"))
                                                      ),
@@ -1398,7 +1454,7 @@ ui <- tagList(
                                                      column(6,
                                                             h3(span(id = "layout_h3_panel", tr("layout.h3.panel"))),
                                                             textInput(inputId = "Panel_Background_Color", label = tr("options.background.color"),   value = "", placeholder = tr("placeholder.color")),
-                                                            selectInput(inputId = "Panel_Background_Linetype", label = tr("options.linetype"),  choices = linetype_choices_all(), selected = "Gemäss Theme"),
+                                                            selectInput(inputId = "Panel_Background_Linetype", label = tr("options.linetype"),  choices = linetype_choices_all(), selected = "theme"),
                                                             numericInput(inputId = "Panel_Background_Size", label = tr("options.linewidth"), min = 0, max = 50, step = 0.1, value = NA),
                                                             textInput(inputId = "Panel_Background_Line_Color", label = tr("options.linecolor"), value = "", placeholder = tr("placeholder.color"))
                                                      )
@@ -1416,21 +1472,21 @@ ui <- tagList(
                                                                       column(6,
                                                                              h3(span(id = "layout_h3_legend_title", tr("layout.h3.legend.title"))),
                                                                              # Text-Input for the Legend-Title
-                                                                             selectInput(inputId = "Legend_Title_Font", label = tr("label.font"), choices = font_choices(), selected = "Gemäss Theme"),
-                                                                             selectInput(inputId = "Legend_Title_Face", label = tr("label.face"), choices = face_choices(), selected = "Gemäss Theme"),
+                                                                             selectInput(inputId = "Legend_Title_Font", label = tr("label.font"), choices = font_choices(), selected = "theme"),
+                                                                             selectInput(inputId = "Legend_Title_Face", label = tr("label.face"), choices = face_choices(), selected = "theme"),
                                                                              textInput(inputId = "Legend_Title_Color", label = tr("label.color"), value = "", placeholder = tr("placeholder.color")),
                                                                              numericInput(inputId = "Legend_Title_Size", label = tr("label.size"), min = 0, max = 96, step = 0.1, value = NA),
-                                                                             selectInput(inputId = "Legend_Title_Alignment", label = tr("label.align"), choices = align_h_choices(), selected = "Gemäss Theme")
+                                                                             selectInput(inputId = "Legend_Title_Alignment", label = tr("label.align"), choices = align_h_choices(), selected = "theme")
                                                                       ),
                                                                       # Create a column
                                                                       column(6,
                                                                              h3(span(id = "layout_h3_items", tr("layout.h3.items"))),
                                                                              # Text-Input for the X-Axis-Title
-                                                                             selectInput(inputId = "Legend_Text_Font", label = tr("label.font"), choices = font_choices(), selected = "Gemäss Theme"),
-                                                                             selectInput(inputId = "Legend_Text_Face", label = tr("label.face"), choices = face_choices(), selected = "Gemäss Theme"),
+                                                                             selectInput(inputId = "Legend_Text_Font", label = tr("label.font"), choices = font_choices(), selected = "theme"),
+                                                                             selectInput(inputId = "Legend_Text_Face", label = tr("label.face"), choices = face_choices(), selected = "theme"),
                                                                              textInput(inputId = "Legend_Text_Color", label = tr("label.color"), value = "", placeholder = tr("placeholder.color")),
                                                                              numericInput(inputId = "Legend_Text_Size", label = tr("label.size"), min = 0, max = 96, step = 0.1, value = NA),
-                                                                             selectInput(inputId = "Legend_Text_Alignment", label = tr("label.align"), choices = align_h_choices(), selected = "Gemäss Theme")
+                                                                             selectInput(inputId = "Legend_Text_Alignment", label = tr("label.align"), choices = align_h_choices(), selected = "theme")
                                                                       )
                                                                   )
                                                                 )
@@ -1444,7 +1500,7 @@ ui <- tagList(
                                                                       column(6,
                                                                              h3(span(id = "layout_h3_legend_box", tr("layout.h3.legend.box"))),
                                                                              textInput(inputId = "Legend_Background_Color", label = tr("options.background.color"),  value = "", placeholder = tr("placeholder.color")),
-                                                                             selectInput(inputId = "Legend_Background_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "Gemäss Theme"),
+                                                                             selectInput(inputId = "Legend_Background_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "theme"),
                                                                              numericInput(inputId = "Legend_Background_Size", label = tr("options.linewidth"),min = 0, max = 50, step = 0.1, value = NA),
                                                                              textInput(inputId = "Legend_Background_Line_Color", label = tr("options.linecolor"),value = "", placeholder = tr("placeholder.color"))
                                                                       )
@@ -1459,10 +1515,10 @@ ui <- tagList(
                                                                       # Create a column
                                                                       column(6,
                                                                              h3(span(id = "layout_h3_arrangement", tr("layout.h3.arrangement"))),
-                                                                             selectInput(inputId = "Legend_Position", label = tr("layout.legend.position"), choices = legend_pos_choices(), selected = "Gemäss Theme"),
-                                                                             selectInput(inputId = "Legend_Title_Position", label = tr("layout.legend.title.position"), choices = legend_text_pos_choices(), selected = "Gemäss Theme"),
-                                                                             selectInput(inputId = "Legend_Text_Position", label = tr("layout.legend.text.position"), choices = legend_text_pos_choices(), selected = "Gemäss Theme"),
-                                                                             selectInput(inputId = "Legend_Text_Direction", label = tr("layout.legend.direction"),choices = legend_dir_choices(), selected = "Gemäss Theme")
+                                                                             selectInput(inputId = "Legend_Position", label = tr("layout.legend.position"), choices = legend_pos_choices(), selected = "theme"),
+                                                                             selectInput(inputId = "Legend_Title_Position", label = tr("layout.legend.title.position"), choices = legend_text_pos_choices(), selected = "theme"),
+                                                                             selectInput(inputId = "Legend_Text_Position", label = tr("layout.legend.text.position"), choices = legend_text_pos_choices(), selected = "theme"),
+                                                                             selectInput(inputId = "Legend_Text_Direction", label = tr("layout.legend.direction"),choices = legend_dir_choices(), selected = "theme")
                                                                       ),
                                                                       # Create a column
                                                                       column(6,
@@ -1487,7 +1543,7 @@ ui <- tagList(
                                                                       column(6,
                                                                              h3(span(id = "layout_h3_columns_facets", tr("layout.h3.columns"))),
                                                                              textInput(inputId = "Stripe_X_Color", label = tr("options.background.color"),  value = "", placeholder = tr("placeholder.color")),
-                                                                             selectInput(inputId = "Stripe_X_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "Gemäss Theme"),
+                                                                             selectInput(inputId = "Stripe_X_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "theme"),
                                                                              numericInput(inputId = "Stripe_X_Size", label = tr("options.linewidth"),min = 0, max = 50, step = 0.1, value = NA),
                                                                              textInput(inputId = "Stripe_X_Line_Color", label = tr("options.linecolor"),value = "", placeholder = tr("placeholder.color"))
                                                                       ),
@@ -1495,7 +1551,7 @@ ui <- tagList(
                                                                       column(6,
                                                                              h3(span(id = "layout_h3_rows_facets", tr("layout.h3.rows"))),
                                                                              textInput(inputId = "Stripe_Y_Color", label = tr("options.background.color"),  value = "", placeholder = tr("placeholder.color")),
-                                                                             selectInput(inputId = "Stripe_Y_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "Gemäss Theme"),
+                                                                             selectInput(inputId = "Stripe_Y_Linetype", label = tr("options.linetype"), choices = linetype_choices_all(), selected = "theme"),
                                                                              numericInput(inputId = "Stripe_Y_Size", label = tr("options.linewidth"),min = 0, max = 50, step = 0.1, value = NA),
                                                                              textInput(inputId = "Stripe_Y_Line_Color", label = tr("options.linecolor"),value = "", placeholder = tr("placeholder.color"))
                                                                       )
@@ -1510,20 +1566,20 @@ ui <- tagList(
                                                                       # Create a column
                                                                       column(6,
                                                                              h3(span(id = "layout_h3_columns_facets_text", tr("layout.h3.columns"))),
-                                                                             selectInput(inputId = "Stripe_X_Font", label = tr("label.font"), choices = font_choices(), selected = "Gemäss Theme"),
-                                                                             selectInput(inputId = "Stripe_X_Face", label = tr("label.face"), choices = face_choices(), selected = "Gemäss Theme"),
+                                                                             selectInput(inputId = "Stripe_X_Font", label = tr("label.font"), choices = font_choices(), selected = "theme"),
+                                                                             selectInput(inputId = "Stripe_X_Face", label = tr("label.face"), choices = face_choices(), selected = "theme"),
                                                                              textInput(inputId = "Stripe_X_Textcolor", label = tr("label.color"), value = "", placeholder = tr("placeholder.color")),
                                                                              numericInput(inputId = "Stripe_X_Textsize", label = tr("label.size"), min = 0, max = 96, step = 0.1, value = NA),
-                                                                             selectInput(inputId = "Stripe_X_Alignment", label = tr("label.align"), choices = align_h_choices(), selected = "Gemäss Theme")
+                                                                             selectInput(inputId = "Stripe_X_Alignment", label = tr("label.align"), choices = align_h_choices(), selected = "theme")
                                                                       ),
                                                                       # Create a column
                                                                       column(6,
                                                                              h3(span(id = "layout_h3_rows_facets_text", tr("layout.h3.rows"))),
-                                                                             selectInput(inputId = "Stripe_Y_Font", label = tr("label.font"), choices = font_choices(), selected = "Gemäss Theme"),
-                                                                             selectInput(inputId = "Stripe_Y_Face", label = tr("label.face"), choices = face_choices(), selected = "Gemäss Theme"),
-                                                                             textInput(inputId = "Stripe_Y_Textcolor", label = "Farbe", value = "", placeholder = "Farbe eingeben zum Anpassen"),
-                                                                             numericInput(inputId = "Stripe_Y_Textsize", label = "Grösse", min = 0, max = 96, step = 0.1, value = NA),
-                                                                             selectInput(inputId = "Stripe_Y_Alignment", label = tr("label.align"), choices = align_h_choices(), selected = "Gemäss Theme")
+                                                                             selectInput(inputId = "Stripe_Y_Font", label = tr("label.font"), choices = font_choices(), selected = "theme"),
+                                                                             selectInput(inputId = "Stripe_Y_Face", label = tr("label.face"), choices = face_choices(), selected = "theme"),
+                                                                             textInput(inputId = "Stripe_Y_Textcolor", label = tr("label.color"), value = "", placeholder = tr("placeholder.color")),
+                                                                             numericInput(inputId = "Stripe_Y_Textsize", label = tr("label.size"), min = 0, max = 96, step = 0.1, value = NA),
+                                                                             selectInput(inputId = "Stripe_Y_Alignment", label = tr("label.align"), choices = align_h_choices(), selected = "theme")
                                                                       )
                                                                   )
                                                                 )
@@ -2283,13 +2339,13 @@ server <- function(input, output, session) {
     ## 4.4 Add Grouping Variable ####################
     # Define Grouping-variable if selected
     if (!is.null(group_var)) {
-      if(input$color_palette_target == "Füllung"){
+      if(input$color_palette_target == "fill"){
         r_code <- paste0(r_code, sprintf(", fill = %s))", group_var))
       }
-      if(input$color_palette_target == "Linien"){
+      if(input$color_palette_target == "color"){
         r_code <- paste0(r_code, sprintf(", color = %s))", group_var))
       }
-      if(input$color_palette_target == "Füllung und Linien"){
+      if(input$color_palette_target == "both"){
         r_code <- paste0(r_code, sprintf(", fill = %s, color = %s))", group_var, group_var))
       }
       # Close first line of Plot-relevant Code if no Grouping Variable is selected
@@ -2328,14 +2384,8 @@ server <- function(input, output, session) {
           if(!is.na(input$lineplot_width)){
             r_code <- paste0(r_code, sprintf(", size = %.1f", input$lineplot_width))
           }
-          if(input$lineplot_line_type!="Solide"){
-            r_code <- paste0(r_code, sprintf(", linetype = '%s'", switch(input$lineplot_line_type,
-                                                                         "Solide" = "solid",
-                                                                         "Gestrichelt" = "dashed",
-                                                                         "Gepunkted" = "dotted",
-                                                                         "Punktgestrichelt" = "dotdash",
-                                                                         "Langgestrichen" = "longdash",
-                                                                         "Doppelt gestrichelt" = "twodash")))
+          if(input$lineplot_line_type!="solid"){
+            r_code <- paste0(r_code, sprintf(", linetype = '%s'", input$lineplot_line_type))
           }
           
         }
@@ -2349,15 +2399,8 @@ server <- function(input, output, session) {
         
         
         ### 4.5.2 Errorbar-Geoms ####################
-        if (input$error_type != "Keiner") {
-          r_code <- paste0(r_code, sprintf(" +\n  stat_summary(fun.data = %s, geom = 'errorbar'",
-                                           switch(
-                                             input$error_type,
-                                             "Standardabweichung" = "mean_sdl",
-                                             "Konfidenzintervall" = "mean_cl_normal",
-                                             "Standardfehler" = "mean_se",
-                                             "mean_sdl" # Default-Wert
-                                           )))
+        if (input$error_type != "none") {
+          r_code <- paste0(r_code, sprintf(" +\n  stat_summary(fun.data = %s, geom = 'errorbar'", input$error_type))
           if (!is.null(error_width)) {
             r_code <- paste0(r_code, sprintf(", width = %.1f", error_width))
           }
@@ -2367,8 +2410,8 @@ server <- function(input, output, session) {
           if (!is.na(dodge_value)) {
             r_code <- paste0(r_code, sprintf(", position = position_dodge(width = %s)", dodge_value))
           }
-          if (((input$error_type != "Standardfehler") & (input$error_mult!=2) & !is.na(input$error_mult))|
-              ((input$error_type == "Standardfehler") & (input$error_mult!=1) & !is.na(input$error_mult))){
+          if (((input$error_type != "mean_se") & (input$error_mult!=2) & !is.na(input$error_mult))|
+              ((input$error_type == "mean_se") & (input$error_mult!=1) & !is.na(input$error_mult))){
             r_code <- paste0(r_code, sprintf(", fun.args = list(mult = %.0f)", input$error_mult))
           }
           r_code <- paste0(r_code, ")")
@@ -2425,16 +2468,8 @@ server <- function(input, output, session) {
           if(!is.na(input$scater_line_size)){
             r_code <- paste0(r_code, ", size = ", input$scater_line_size)
           }
-          if (input$scater_line_type != "Solide") {
-            r_code <- paste0(r_code, sprintf(", linetype = '%s'",
-                                             switch(input$scater_line_type,
-                                                    "Solide" = "solid",
-                                                    "Gestrichelt" = "dashed",
-                                                    "Gepunkted" = "dotted",
-                                                    "Punktgestrichelt" = "dotdash",
-                                                    "Langgestrichen" = "longdash",
-                                                    "Doppelt gestrichelt" = "twodash"
-                                             )))}
+          if (input$scater_line_type != "solid") {
+            r_code <- paste0(r_code, sprintf(", linetype = '%s'", input$scater_line_type))}
           if(input$scater_line_full_range){
             r_code <- paste0(r_code, ", fullrange = TRUE")
           }
@@ -2546,11 +2581,11 @@ server <- function(input, output, session) {
           ", "
         else
           "",
-        if (input$color_palette_target == "Füllung")
+        if (input$color_palette_target == "fill")
           sprintf("fill = '%s'", input$legend_title)
-        else if (input$color_palette_target == "Linien")
+        else if (input$color_palette_target == "color")
           sprintf("color = '%s'", input$legend_title)
-        else if (input$color_palette_target == "Füllung und Linien")
+        else if (input$color_palette_target == "both")
           sprintf("fill = '%s', color = '%s'", input$legend_title, input$legend_title)
       )
     }
@@ -2610,9 +2645,9 @@ server <- function(input, output, session) {
     
     
     ## 4.10 Color-Palette - Fill ####################
-    if (input$Color_Palette != "Gemäss Theme" && (input$color_palette_target == "Füllung" | input$color_palette_target == "Füllung und Linien")) {
+    if (input$Color_Palette != "theme" && (input$color_palette_target == "fill" | input$color_palette_target == "both")) {
       # If manual color palette should be created
-      if (palette_selected == "Eigene Farbpalette erstellen") {
+      if (palette_selected == "custom") {
         # Check if there is at least one value entered
         if (length(manual_colors$values)>0){
           if (length(manual_colors$values)<length(unique(data()[[group_var]]))){
@@ -2705,9 +2740,9 @@ server <- function(input, output, session) {
     
     
     ## 4.11 Color-Palette - Color ####################
-    if (input$Color_Palette != "Gemäss Theme" && (input$color_palette_target == "Linien" | input$color_palette_target == "Füllung und Linien")) {
+    if (input$Color_Palette != "theme" && (input$color_palette_target == "color" | input$color_palette_target == "both")) {
       # If manual color palette should be created
-      if (palette_selected == "Eigene Farbpalette erstellen") {
+      if (palette_selected == "custom") {
         # Check if there is at least one value entered
         if (length(manual_colors$values)>0){
           if (length(manual_colors$values)<length(unique(data()[[group_var]]))){
@@ -2827,8 +2862,8 @@ server <- function(input, output, session) {
     
     ## 5.2 Title-Theme ####################
     # Check if theme for title should be adjusted
-    if (input$Title_Font != "Gemäss Theme" || input$Title_Face != "Gemäss Theme" ||
-        input$Title_Color != "" || !is.na(input$Title_Size) || input$Title_Alignment != "Gemäss Theme") {
+    if (input$Title_Font != "theme" || input$Title_Face != "theme" ||
+        input$Title_Color != "" || !is.na(input$Title_Size) || input$Title_Alignment != "theme") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
@@ -2837,24 +2872,11 @@ server <- function(input, output, session) {
       theme_code <- paste0(theme_code, "plot.title = element_text(")
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
-                           if (input$Title_Font != "Gemäss Theme") sprintf("family = '%s', ", 
-                                                                           switch(input$Title_Font,
-                                                                                  "Sans Serife" = "sans",
-                                                                                  "Serife" = "serif",
-                                                                                  "Monospace" = "mono")) else "",
-                           if (input$Title_Face != "Gemäss Theme") sprintf("face = '%s', ", 
-                                                                           switch(input$Title_Face,
-                                                                                  "Normal" = "plain",
-                                                                                  "Fett" = "bold",
-                                                                                  "Kursiv" = "italic",
-                                                                                  "Fett & Kursiv" = "bold.italic")) else "",
+                           if (input$Title_Font != "theme") sprintf("family = '%s', ", input$Title_Font) else "",
+                           if (input$Title_Face != "theme") sprintf("face = '%s', ", input$Title_Face) else "",
                            if (!is.na(input$Title_Size)) sprintf("size = %.1f, ", input$Title_Size) else "",
                            if (input$Title_Color != "") sprintf("colour = '%s', ", input$Title_Color) else "",
-                           if (input$Title_Alignment != "Gemäss Theme") sprintf("hjust = %s, ", 
-                                                                                switch(input$Title_Alignment,
-                                                                                       "Linksbündig" = 0,
-                                                                                       "Mittig" = 0.5,
-                                                                                       "Rechtsbündig" = 1)) else "")
+                           if (input$Title_Alignment != "theme") sprintf("hjust = %s, ", set_hjust(input$Title_Alignment)) else "")
       # Remove trailing comma and close `element_text()`
       theme_code <- sub(", $", "", theme_code)
       theme_code <- paste0(theme_code, ")")
@@ -2870,8 +2892,8 @@ server <- function(input, output, session) {
     
     ## 5.3 Subtitle-Theme ####################
     # Check if theme for subtitle should be adjusted
-    if (input$Subtitle_Font != "Gemäss Theme" || input$Subtitle_Face != "Gemäss Theme" ||
-        input$Subtitle_Color != "" || !is.na(input$Subtitle_Size) || input$Subtitle_Alignment != "Gemäss Theme") {
+    if (input$Subtitle_Font != "theme" || input$Subtitle_Face != "theme" ||
+        input$Subtitle_Color != "" || !is.na(input$Subtitle_Size) || input$Subtitle_Alignment != "theme") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
@@ -2880,24 +2902,11 @@ server <- function(input, output, session) {
       theme_code <- paste0(theme_code, "plot.subtitle = element_text(")
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
-                           if (input$Subtitle_Font != "Gemäss Theme") sprintf("family = '%s', ", 
-                                                                              switch(input$Subtitle_Font,
-                                                                                     "Sans Serife" = "sans",
-                                                                                     "Serife" = "serif",
-                                                                                     "Monospace" = "mono")) else "",
-                           if (input$Subtitle_Face != "Gemäss Theme") sprintf("face = '%s', ", 
-                                                                              switch(input$Subtitle_Face,
-                                                                                     "Normal" = "plain",
-                                                                                     "Fett" = "bold",
-                                                                                     "Kursiv" = "italic",
-                                                                                     "Fett & Kursiv" = "bold.italic")) else "",
+                           if (input$Subtitle_Font != "theme") sprintf("family = '%s', ", input$Subtitle_Font) else "",
+                           if (input$Subtitle_Face != "theme") sprintf("face = '%s', ", input$Subtitle_Face) else "",
                            if (!is.na(input$Subtitle_Size)) sprintf("size = %.1f, ", input$Subtitle_Size) else "",
                            if (input$Subtitle_Color != "") sprintf("colour = '%s', ", input$Subtitle_Color) else "",
-                           if (input$Subtitle_Alignment != "Gemäss Theme") sprintf("hjust = %s, ", 
-                                                                                   switch(input$Subtitle_Alignment,
-                                                                                          "Linksbündig" = 0,
-                                                                                          "Mittig" = 0.5,
-                                                                                          "Rechtsbündig" = 1)) else "")
+                           if (input$Subtitle_Alignment != "theme") sprintf("hjust = %s, ", set_hjust(input$Subtitle_Alignment)) else "")
       # Remove trailing comma and close `element_text()`
       theme_code <- sub(", $", "", theme_code)
       theme_code <- paste0(theme_code, ")")
@@ -2913,8 +2922,8 @@ server <- function(input, output, session) {
     
     ## 5.4 X-Axis Title Theme ####################
     # Check if X-Axis Title Theme should be adjusted
-    if (input$X_Axis_Title_Font != "Gemäss Theme" || input$X_Axis_Title_Face != "Gemäss Theme" ||
-        input$X_Axis_Title_Color != "" || !is.na(input$X_Axis_Title_Size) || input$X_Axis_Title_Alignment != "Gemäss Theme") {
+    if (input$X_Axis_Title_Font != "theme" || input$X_Axis_Title_Face != "theme" ||
+        input$X_Axis_Title_Color != "" || !is.na(input$X_Axis_Title_Size) || input$X_Axis_Title_Alignment != "theme") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
@@ -2923,24 +2932,11 @@ server <- function(input, output, session) {
       theme_code <- paste0(theme_code, "axis.title.x = element_text(")
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
-                           if (input$X_Axis_Title_Font != "Gemäss Theme") sprintf("family = '%s', ", 
-                                                                                  switch(input$X_Axis_Title_Font,
-                                                                                         "Sans Serife" = "sans",
-                                                                                         "Serife" = "serif",
-                                                                                         "Monospace" = "mono")) else "",
-                           if (input$X_Axis_Title_Face != "Gemäss Theme") sprintf("face = '%s', ", 
-                                                                                  switch(input$X_Axis_Title_Face,
-                                                                                         "Normal" = "plain",
-                                                                                         "Fett" = "bold",
-                                                                                         "Kursiv" = "italic",
-                                                                                         "Fett & Kursiv" = "bold.italic")) else "",
+                           if (input$X_Axis_Title_Font != "theme") sprintf("family = '%s', ", input$X_Axis_Title_Font) else "",
+                           if (input$X_Axis_Title_Face != "theme") sprintf("face = '%s', ", input$X_Axis_Title_Face) else "",
                            if (!is.na(input$X_Axis_Title_Size)) sprintf("size = %.1f, ", input$X_Axis_Title_Size) else "",
                            if (input$X_Axis_Title_Color != "") sprintf("colour = '%s', ", input$X_Axis_Title_Color) else "",
-                           if (input$X_Axis_Title_Alignment != "Gemäss Theme") sprintf("hjust = %s, ", 
-                                                                                       switch(input$X_Axis_Title_Alignment,
-                                                                                              "Linksbündig" = 0,
-                                                                                              "Mittig" = 0.5,
-                                                                                              "Rechtsbündig" = 1)) else "")
+                           if (input$X_Axis_Title_Alignment != "theme") sprintf("hjust = %s, ", set_hjust(input$X_Axis_Title_Alignment)) else "")
       # Remove trailing comma and close `element_text()`
       theme_code <- sub(", $", "", theme_code)
       theme_code <- paste0(theme_code, ")")
@@ -2956,8 +2952,8 @@ server <- function(input, output, session) {
     
     ## 5.5 Y-Axis TitleTheme ####################
     # Check if Y-Axis Title theme should be adjusted
-    if (input$Y_Axis_Title_Font != "Gemäss Theme" || input$Y_Axis_Title_Face != "Gemäss Theme" ||
-        input$Y_Axis_Title_Color != "" || !is.na(input$Y_Axis_Title_Size) || input$Y_Axis_Title_Alignment != "Gemäss Theme") {
+    if (input$Y_Axis_Title_Font != "theme" || input$Y_Axis_Title_Face != "theme" ||
+        input$Y_Axis_Title_Color != "" || !is.na(input$Y_Axis_Title_Size) || input$Y_Axis_Title_Alignment != "theme") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
@@ -2966,24 +2962,11 @@ server <- function(input, output, session) {
       theme_code <- paste0(theme_code, "axis.title.y = element_text(")
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
-                           if (input$Y_Axis_Title_Font != "Gemäss Theme") sprintf("family = '%s', ", 
-                                                                                  switch(input$Y_Axis_Title_Font,
-                                                                                         "Sans Serife" = "sans",
-                                                                                         "Serife" = "serif",
-                                                                                         "Monospace" = "mono")) else "",
-                           if (input$Y_Axis_Title_Face != "Gemäss Theme") sprintf("face = '%s', ", 
-                                                                                  switch(input$Y_Axis_Title_Face,
-                                                                                         "Normal" = "plain",
-                                                                                         "Fett" = "bold",
-                                                                                         "Kursiv" = "italic",
-                                                                                         "Fett & Kursiv" = "bold.italic")) else "",
+                           if (input$Y_Axis_Title_Font != "theme") sprintf("family = '%s', ", input$Y_Axis_Title_Font) else "",
+                           if (input$Y_Axis_Title_Face != "theme") sprintf("face = '%s', ", input$Y_Axis_Title_Face) else "",
                            if (!is.na(input$Y_Axis_Title_Size)) sprintf("size = %.1f, ", input$Y_Axis_Title_Size) else "",
                            if (input$Y_Axis_Title_Color != "") sprintf("colour = '%s', ", input$Y_Axis_Title_Color) else "",
-                           if (input$Y_Axis_Title_Alignment != "Gemäss Theme") sprintf("hjust = %s, ", 
-                                                                                       switch(input$Y_Axis_Title_Alignment,
-                                                                                              "Linksbündig" = 0,
-                                                                                              "Mittig" = 0.5,
-                                                                                              "Rechtsbündig" = 1)) else "")
+                           if (input$Y_Axis_Title_Alignment != "theme") sprintf("hjust = %s, ", set_hjust(input$Y_Axis_Title_Alignment)) else "")
       # Remove trailing comma and close `element_text()`
       theme_code <- sub(", $", "", theme_code)
       theme_code <- paste0(theme_code, ")")
@@ -2999,9 +2982,9 @@ server <- function(input, output, session) {
     
     ## 5.6 X-Axis-Labels ####################
     # Check if theme for X-Axis-Labels should be adjusted
-    if (input$Axis_X_Text_Font != "Gemäss Theme" || input$Axis_X_Text_Face != "Gemäss Theme" ||
-        input$Axis_X_Text_Color != "" || !is.na(input$Axis_X_Text_Size) || input$Axis_X_Text_H_Alignment != "Gemäss Theme"
-        || input$Axis_X_Text_V_Alignment != "Gemäss Theme" || !is.na(input$Axis_X_Text_Rotation)) {
+    if (input$Axis_X_Text_Font != "theme" || input$Axis_X_Text_Face != "theme" ||
+        input$Axis_X_Text_Color != "" || !is.na(input$Axis_X_Text_Size) || input$Axis_X_Text_H_Alignment != "theme"
+        || input$Axis_X_Text_V_Alignment != "theme" || !is.na(input$Axis_X_Text_Rotation)) {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
@@ -3010,29 +2993,12 @@ server <- function(input, output, session) {
       theme_code <- paste0(theme_code, "axis.text.x = element_text(")
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
-                           if (input$Axis_X_Text_Font != "Gemäss Theme") sprintf("family = '%s', ", 
-                                                                                 switch(input$Axis_X_Text_Font,
-                                                                                        "Sans Serife" = "sans",
-                                                                                        "Serife" = "serif",
-                                                                                        "Monospace" = "mono")) else "",
-                           if (input$Axis_X_Text_Face != "Gemäss Theme") sprintf("face = '%s', ", 
-                                                                                 switch(input$Axis_X_Text_Face,
-                                                                                        "Normal" = "plain",
-                                                                                        "Fett" = "bold",
-                                                                                        "Kursiv" = "italic",
-                                                                                        "Fett & Kursiv" = "bold.italic")) else "",
+                           if (input$Axis_X_Text_Font != "theme") sprintf("family = '%s', ", input$Axis_X_Text_Font) else "",
+                           if (input$Axis_X_Text_Face != "theme") sprintf("face = '%s', ", input$Axis_X_Text_Face) else "",
                            if (!is.na(input$Axis_X_Text_Size)) sprintf("size = %.1f, ", input$Axis_X_Text_Size) else "",
                            if (input$Axis_X_Text_Color != "") sprintf("colour = '%s', ", input$Axis_X_Text_Color) else "",
-                           if (input$Axis_X_Text_H_Alignment != "Gemäss Theme") sprintf("hjust = %s, ", 
-                                                                                        switch(input$Axis_X_Text_H_Alignment,
-                                                                                               "Linksbündig" = 0,
-                                                                                               "Mittig" = 0.5,
-                                                                                               "Rechtsbündig" = 1)) else "",
-                           if (input$Axis_X_Text_V_Alignment != "Gemäss Theme") sprintf("vjust = %s, ", 
-                                                                                        switch(input$Axis_X_Text_V_Alignment,
-                                                                                               "Unten" = 0,
-                                                                                               "Mittig" = 0.5,
-                                                                                               "Oben" = 1)) else "",
+                           if (input$Axis_X_Text_H_Alignment != "theme") sprintf("hjust = %s, ", set_hjust(input$Axis_X_Text_H_Alignment)) else "",
+                           if (input$Axis_X_Text_V_Alignment != "theme") sprintf("vjust = %s, ", set_vjust(input$Axis_X_Text_V_Alignment)) else "",
                            if (!is.na(input$Axis_X_Text_Rotation)) sprintf("angle = %.0f, ", input$Axis_X_Text_Rotation) else "")
       # Remove trailing comma and close `element_text()`
       theme_code <- sub(", $", "", theme_code)
@@ -3049,9 +3015,9 @@ server <- function(input, output, session) {
     
     ## 5.7 Y-Axis-Labels Theme ####################
     # Check if theme for Y-Axis-Labels should be adjusted
-    if (input$Axis_Y_Text_Font != "Gemäss Theme" || input$Axis_Y_Text_Face != "Gemäss Theme" ||
-        input$Axis_Y_Text_Color != "" || !is.na(input$Axis_Y_Text_Size) || input$Axis_Y_Text_H_Alignment != "Gemäss Theme"
-        || input$Axis_Y_Text_V_Alignment != "Gemäss Theme" || !is.na(input$Axis_Y_Text_Rotation)) {
+    if (input$Axis_Y_Text_Font != "theme" || input$Axis_Y_Text_Face != "theme" ||
+        input$Axis_Y_Text_Color != "" || !is.na(input$Axis_Y_Text_Size) || input$Axis_Y_Text_H_Alignment != "theme"
+        || input$Axis_Y_Text_V_Alignment != "theme" || !is.na(input$Axis_Y_Text_Rotation)) {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
@@ -3060,29 +3026,12 @@ server <- function(input, output, session) {
       theme_code <- paste0(theme_code, "axis.text.y = element_text(")
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
-                           if (input$Axis_Y_Text_Font != "Gemäss Theme") sprintf("family = '%s', ", 
-                                                                                 switch(input$Axis_Y_Text_Font,
-                                                                                        "Sans Serife" = "sans",
-                                                                                        "Serife" = "serif",
-                                                                                        "Monospace" = "mono")) else "",
-                           if (input$Axis_Y_Text_Face != "Gemäss Theme") sprintf("face = '%s', ", 
-                                                                                 switch(input$Axis_Y_Text_Face,
-                                                                                        "Normal" = "plain",
-                                                                                        "Fett" = "bold",
-                                                                                        "Kursiv" = "italic",
-                                                                                        "Fett & Kursiv" = "bold.italic")) else "",
+                           if (input$Axis_Y_Text_Font != "theme") sprintf("family = '%s', ", input$Axis_Y_Text_Font) else "",
+                           if (input$Axis_Y_Text_Face != "theme") sprintf("face = '%s', ", input$Axis_Y_Text_Face) else "",
                            if (!is.na(input$Axis_Y_Text_Size)) sprintf("size = %.1f, ", input$Axis_Y_Text_Size) else "",
                            if (input$Axis_Y_Text_Color != "") sprintf("colour = '%s', ", input$Axis_Y_Text_Color) else "",
-                           if (input$Axis_Y_Text_H_Alignment != "Gemäss Theme") sprintf("hjust = %s, ", 
-                                                                                        switch(input$Axis_Y_Text_H_Alignment,
-                                                                                               "Linksbündig" = 0,
-                                                                                               "Mittig" = 0.5,
-                                                                                               "Rechtsbündig" = 1)) else "",
-                           if (input$Axis_Y_Text_V_Alignment != "Gemäss Theme") sprintf("vjust = %s, ", 
-                                                                                        switch(input$Axis_Y_Text_V_Alignment,
-                                                                                               "Unten" = 0,
-                                                                                               "Mittig" = 0.5,
-                                                                                               "Oben" = 1)) else "",
+                           if (input$Axis_Y_Text_H_Alignment != "theme") sprintf("hjust = %s, ", set_hjust(input$Axis_Y_Text_H_Alignment)) else "",
+                           if (input$Axis_Y_Text_V_Alignment != "theme") sprintf("vjust = %s, ", set_vjust(input$Axis_Y_Text_V_Alignment)) else "",
                            if (!is.na(input$Axis_Y_Text_Rotation)) sprintf("angle = %.0f, ", input$Axis_Y_Text_Rotation) else "")
       # Remove trailing comma and close `element_text()`
       theme_code <- sub(", $", "", theme_code)
@@ -3099,27 +3048,19 @@ server <- function(input, output, session) {
     
     ## 5.8 X Axis Lines Theme ####################
     # Check if theme should be adjusted for X Axis Lines
-    if (input$Axis_X_Linetype != "Gemäss Theme" || !is.na(input$Axis_X_Size) || input$Axis_X_Color != "") {
+    if (input$Axis_X_Linetype != "theme" || !is.na(input$Axis_X_Size) || input$Axis_X_Color != "") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
       }
       # Set start of code for X Axis Lines Theme
-      if (input$Axis_X_Linetype == "Keine"){
+      if (input$Axis_X_Linetype == "blank"){
         theme_code <- paste0(theme_code, "axis.line.x = element_blank(")
       } else {
         theme_code <- paste0(theme_code, "axis.line.x = element_line(")
         # Paste theme settings from UI
         theme_code <- paste0(theme_code,
-                             if (input$Axis_X_Linetype != "Gemäss Theme") sprintf("linetype = '%s', ",
-                                                                                  switch(input$Axis_X_Linetype,
-                                                                                         "Solide" = "solid",
-                                                                                         "Gestrichelt" = "dashed",
-                                                                                         "Gepunkted" = "dotted",
-                                                                                         "Punktgestrichelt" = "dotdash",
-                                                                                         "Langgestrichen" = "longdash",
-                                                                                         "Doppelt gestrichelt" = "twodash"
-                                                                                  )) else "",
+                             if (input$Axis_X_Linetype != "theme") sprintf("linetype = '%s', ", input$Axis_X_Linetype) else "",
                              if (!is.na(input$Axis_X_Size)) sprintf("size = %.1f, ", input$Axis_X_Size) else "",
                              if (input$Axis_X_Color != "") sprintf("colour = '%s', ", input$Axis_X_Color) else "")
       }
@@ -3138,27 +3079,19 @@ server <- function(input, output, session) {
     
     ## 5.9 Y Axis Lines Theme ####################
     # Check if theme should be adjusted for Y Axis Lines
-    if (input$Axis_Y_Linetype != "Gemäss Theme" || !is.na(input$Axis_Y_Size) || input$Axis_Y_Color != "") {
+    if (input$Axis_Y_Linetype != "theme" || !is.na(input$Axis_Y_Size) || input$Axis_Y_Color != "") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
       }
       # Set start of code for Y Axis Lines Theme
-      if (input$Axis_Y_Linetype == "Keine"){
+      if (input$Axis_Y_Linetype == "blank"){
         theme_code <- paste0(theme_code, "axis.line.y = element_blank(")
       } else {
         theme_code <- paste0(theme_code, "axis.line.y = element_line(")
         # Paste theme settings from UI
         theme_code <- paste0(theme_code,
-                             if (input$Axis_Y_Linetype != "Gemäss Theme") sprintf("linetype = '%s', ",
-                                                                                  switch(input$Axis_Y_Linetype,
-                                                                                         "Solide" = "solid",
-                                                                                         "Gestrichelt" = "dashed",
-                                                                                         "Gepunkted" = "dotted",
-                                                                                         "Punktgestrichelt" = "dotdash",
-                                                                                         "Langgestrichen" = "longdash",
-                                                                                         "Doppelt gestrichelt" = "twodash"
-                                                                                  )) else "",
+                             if (input$Axis_Y_Linetype != "theme") sprintf("linetype = '%s', ", input$Axis_Y_Linetype) else "",
                              if (!is.na(input$Axis_Y_Size)) sprintf("size = %.1f, ", input$Axis_Y_Size) else "",
                              if (input$Axis_Y_Color != "") sprintf("colour = '%s', ", input$Axis_Y_Color) else "")
       }
@@ -3185,7 +3118,7 @@ server <- function(input, output, session) {
       theme_code <- paste0(theme_code, sprintf("axis.ticks.length.x = unit('%.1f', 'pt')", input$Axis_X_Ticks_Length))
     }
     # Check if theme should be adjusted for X Axis Ticks
-    if (input$Axis_X_Ticks_Linetype != "Gemäss Theme" || !is.na(input$Axis_X_Ticks_Size) || input$Axis_X_Ticks_Color != "") {
+    if (input$Axis_X_Ticks_Linetype != "theme" || !is.na(input$Axis_X_Ticks_Size) || input$Axis_X_Ticks_Color != "") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
@@ -3194,15 +3127,7 @@ server <- function(input, output, session) {
       theme_code <- paste0(theme_code, "axis.ticks.x = element_line(")
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
-                           if (input$Axis_X_Ticks_Linetype != "Gemäss Theme") sprintf("linetype = '%s', ",
-                                                                                      switch(input$Axis_X_Ticks_Linetype,
-                                                                                             "Solide" = "solid",
-                                                                                             "Gestrichelt" = "dashed",
-                                                                                             "Gepunkted" = "dotted",
-                                                                                             "Punktgestrichelt" = "dotdash",
-                                                                                             "Langgestrichen" = "longdash",
-                                                                                             "Doppelt gestrichelt" = "twodash"
-                                                                                      )) else "",
+                           if (input$Axis_X_Ticks_Linetype != "theme") sprintf("linetype = '%s', ", input$Axis_X_Ticks_Linetype) else "",
                            if (!is.na(input$Axis_X_Ticks_Size)) sprintf("size = %.1f, ", input$Axis_X_Ticks_Size) else "",
                            if (input$Axis_X_Ticks_Color != "") sprintf("colour = '%s', ", input$Axis_X_Ticks_Color) else "")
       # Remove trailing comma and close `element_text()`
@@ -3228,7 +3153,7 @@ server <- function(input, output, session) {
       theme_code <- paste0(theme_code, sprintf("axis.ticks.length.y = unit('%.1f', 'pt')", input$Axis_Y_Ticks_Length))
     }
     # Check if theme should be adjusted for Y Axis Ticks
-    if (input$Axis_Y_Ticks_Linetype != "Gemäss Theme" || !is.na(input$Axis_Y_Ticks_Size) || input$Axis_Y_Ticks_Color != "") {
+    if (input$Axis_Y_Ticks_Linetype != "theme" || !is.na(input$Axis_Y_Ticks_Size) || input$Axis_Y_Ticks_Color != "") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
@@ -3237,15 +3162,7 @@ server <- function(input, output, session) {
       theme_code <- paste0(theme_code, "axis.ticks.y = element_line(")
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
-                           if (input$Axis_Y_Ticks_Linetype != "Gemäss Theme") sprintf("linetype = '%s', ",
-                                                                                      switch(input$Axis_Y_Ticks_Linetype,
-                                                                                             "Solide" = "solid",
-                                                                                             "Gestrichelt" = "dashed",
-                                                                                             "Gepunkted" = "dotted",
-                                                                                             "Punktgestrichelt" = "dotdash",
-                                                                                             "Langgestrichen" = "longdash",
-                                                                                             "Doppelt gestrichelt" = "twodash"
-                                                                                      )) else "",
+                           if (input$Axis_Y_Ticks_Linetype != "theme") sprintf("linetype = '%s', ", input$Axis_Y_Ticks_Linetype) else "",
                            if (!is.na(input$Axis_Y_Ticks_Size)) sprintf("size = %.1f, ", input$Axis_Y_Ticks_Size) else "",
                            if (input$Axis_Y_Ticks_Color != "") sprintf("colour = '%s', ", input$Axis_Y_Ticks_Color) else "")
       # Remove trailing comma and close `element_text()`
@@ -3263,13 +3180,13 @@ server <- function(input, output, session) {
     
     ## 5.12 Major Gridlines X Theme ####################
     # Check if theme should be adjusted
-    if (input$Major_Grid_X_Linetype != "Gemäss Theme" || !is.na(input$Major_Grid_X_Size) || input$Major_Grid_X_Color != "") {
+    if (input$Major_Grid_X_Linetype != "theme" || !is.na(input$Major_Grid_X_Size) || input$Major_Grid_X_Color != "") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
       }
       # Check if lines are wished
-      if (input$Major_Grid_X_Linetype == "Keine"){
+      if (input$Major_Grid_X_Linetype == "blank"){
         # Set start of code for panel.grid.major.x
         theme_code <- paste0(theme_code, "panel.grid.major.x = element_blank(")
       } else {
@@ -3277,15 +3194,7 @@ server <- function(input, output, session) {
         theme_code <- paste0(theme_code, "panel.grid.major.x = element_line(")
         # Paste theme settings from UI
         theme_code <- paste0(theme_code,
-                             if (input$Major_Grid_X_Linetype != "Gemäss Theme") sprintf("linetype = '%s', ",
-                                                                                        switch(input$Major_Grid_X_Linetype,
-                                                                                               "Solide" = "solid", 
-                                                                                               "Gestrichelt" = "dashed", 
-                                                                                               "Gepunkted" = "dotted", 
-                                                                                               "Punktgestrichelt" = "dotdash", 
-                                                                                               "Langgestrichen" = "longdash", 
-                                                                                               "Doppelt gestrichelt" = "twodash"
-                                                                                        )) else "",
+                             if (input$Major_Grid_X_Linetype != "theme") sprintf("linetype = '%s', ",input$Major_Grid_X_Linetype) else "",
                              if (!is.na(input$Major_Grid_X_Size)) sprintf("size = %.1f, ", input$Major_Grid_X_Size) else "",
                              if (input$Major_Grid_X_Color != "") sprintf("colour = '%s', ", input$Major_Grid_X_Color) else "")
       }
@@ -3304,28 +3213,20 @@ server <- function(input, output, session) {
     
     ## 5.13 Major Gridlines Y Theme ####################
     # Check if theme should be adjusted
-    if (input$Major_Grid_Y_Linetype != "Gemäss Theme" || !is.na(input$Major_Grid_Y_Size) || input$Major_Grid_Y_Color != "") {
+    if (input$Major_Grid_Y_Linetype != "theme" || !is.na(input$Major_Grid_Y_Size) || input$Major_Grid_Y_Color != "") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
       }
       # Check if lines are wished
-      if (input$Major_Grid_Y_Linetype == "Keine"){
+      if (input$Major_Grid_Y_Linetype == "blank"){
         theme_code <- paste0(theme_code, "panel.grid.major.y = element_blank(")
       } else {
         # Set start of code for panel.grid.major.y
         theme_code <- paste0(theme_code, "panel.grid.major.y = element_line(")
         # Paste theme settings from UI
         theme_code <- paste0(theme_code,
-                             if (input$Major_Grid_Y_Linetype != "Gemäss Theme") sprintf("linetype = '%s', ",
-                                                                                        switch(input$Major_Grid_Y_Linetype,
-                                                                                               "Solide" = "solid", 
-                                                                                               "Gestrichelt" = "dashed", 
-                                                                                               "Gepunkted" = "dotted", 
-                                                                                               "Punktgestrichelt" = "dotdash", 
-                                                                                               "Langgestrichen" = "longdash", 
-                                                                                               "Doppelt gestrichelt" = "twodash"
-                                                                                        )) else "",
+                             if (input$Major_Grid_Y_Linetype != "theme") sprintf("linetype = '%s', ",input$Major_Grid_Y_Linetype) else "",
                              if (!is.na(input$Major_Grid_Y_Size)) sprintf("size = %.1f, ", input$Major_Grid_Y_Size) else "",
                              if (input$Major_Grid_Y_Color != "") sprintf("colour = '%s', ", input$Major_Grid_Y_Color) else "")
       }
@@ -3344,28 +3245,20 @@ server <- function(input, output, session) {
     
     ## 5.14 Minor Gridlines X Theme ####################
     # Check if theme should be adjusted
-    if (input$Minor_Grid_X_Linetype != "Gemäss Theme" || !is.na(input$Minor_Grid_X_Size) || input$Minor_Grid_X_Color != "") {
+    if (input$Minor_Grid_X_Linetype != "theme" || !is.na(input$Minor_Grid_X_Size) || input$Minor_Grid_X_Color != "") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
       }
       # Check if lines are wished
-      if (input$Minor_Grid_X_Linetype == "Keine"){
+      if (input$Minor_Grid_X_Linetype == "blank"){
         theme_code <- paste0(theme_code, "panel.grid.minor.x = element_blank(")
       } else {
         # Set start of code for panel.grid.minor.x
         theme_code <- paste0(theme_code, "panel.grid.minor.x = element_line(")
         # Paste theme settings from UI
         theme_code <- paste0(theme_code,
-                             if (input$Minor_Grid_X_Linetype != "Gemäss Theme") sprintf("linetype = '%s', ",
-                                                                                        switch(input$Minor_Grid_X_Linetype,
-                                                                                               "Solide" = "solid", 
-                                                                                               "Gestrichelt" = "dashed", 
-                                                                                               "Gepunkted" = "dotted", 
-                                                                                               "Punktgestrichelt" = "dotdash", 
-                                                                                               "Langgestrichen" = "longdash", 
-                                                                                               "Doppelt gestrichelt" = "twodash"
-                                                                                        )) else "",
+                             if (input$Minor_Grid_X_Linetype != "theme") sprintf("linetype = '%s', ", input$Minor_Grid_X_Linetype) else "",
                              if (!is.na(input$Minor_Grid_X_Size)) sprintf("size = %.1f, ", input$Minor_Grid_X_Size) else "",
                              if (input$Minor_Grid_X_Color != "") sprintf("colour = '%s', ", input$Minor_Grid_X_Color) else "")
       }
@@ -3384,28 +3277,20 @@ server <- function(input, output, session) {
     
     ## 5.15 Major Gridlines Y Theme ####################
     # Check if theme should be adjusted
-    if (input$Minor_Grid_Y_Linetype != "Gemäss Theme" || !is.na(input$Minor_Grid_Y_Size) || input$Minor_Grid_Y_Color != "") {
+    if (input$Minor_Grid_Y_Linetype != "theme" || !is.na(input$Minor_Grid_Y_Size) || input$Minor_Grid_Y_Color != "") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
       }
       # Check if lines are wished
-      if (input$Minor_Grid_Y_Linetype == "Keine"){
+      if (input$Minor_Grid_Y_Linetype == "blank"){
         theme_code <- paste0(theme_code, "panel.grid.minor.y = element_blank(")
       } else {
         # Set start of code for panel.grid.minor.y
         theme_code <- paste0(theme_code, "panel.grid.minor.y = element_line(")
         # Paste theme settings from UI
         theme_code <- paste0(theme_code,
-                             if (input$Minor_Grid_Y_Linetype != "Gemäss Theme") sprintf("linetype = '%s', ",
-                                                                                        switch(input$Minor_Grid_Y_Linetype,
-                                                                                               "Solide" = "solid", 
-                                                                                               "Gestrichelt" = "dashed", 
-                                                                                               "Gepunkted" = "dotted", 
-                                                                                               "Punktgestrichelt" = "dotdash", 
-                                                                                               "Langgestrichen" = "longdash", 
-                                                                                               "Doppelt gestrichelt" = "twodash"
-                                                                                        )) else "",
+                             if (input$Minor_Grid_Y_Linetype != "theme") sprintf("linetype = '%s', ", input$Minor_Grid_Y_Linetype) else "",
                              if (!is.na(input$Minor_Grid_Y_Size)) sprintf("size = %.1f, ", input$Minor_Grid_Y_Size) else "",
                              if (input$Minor_Grid_Y_Color != "") sprintf("colour = '%s', ", input$Minor_Grid_Y_Color) else "")
       }
@@ -3424,7 +3309,7 @@ server <- function(input, output, session) {
     
     ## 5.16 Plot Background Theme ####################
     # Check if theme should be adjusted
-    if (input$Plot_Background_Color != "" || input$Plot_Background_Linetype != "Gemäss Theme" 
+    if (input$Plot_Background_Color != "" || input$Plot_Background_Linetype != "theme" 
         || !is.na(input$Plot_Background_Size) || input$Plot_Background_Line_Color != "") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
@@ -3435,15 +3320,7 @@ server <- function(input, output, session) {
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
                            if (input$Plot_Background_Color != "") sprintf("fill = '%s', ", input$Plot_Background_Color) else "",
-                           if (input$Plot_Background_Linetype != "Gemäss Theme") sprintf("linetype = '%s', ",
-                                                                                         switch(input$Plot_Background_Linetype,
-                                                                                                "Solide" = "solid", 
-                                                                                                "Gestrichelt" = "dashed", 
-                                                                                                "Gepunkted" = "dotted", 
-                                                                                                "Punktgestrichelt" = "dotdash", 
-                                                                                                "Langgestrichen" = "longdash", 
-                                                                                                "Doppelt gestrichelt" = "twodash"
-                                                                                         )) else "",
+                           if (input$Plot_Background_Linetype != "theme") sprintf("linetype = '%s', ", input$Plot_Background_Linetype) else "",
                            if (!is.na(input$Plot_Background_Size)) sprintf("linewidth = %.1f, ", input$Plot_Background_Size) else "",
                            if (input$Plot_Background_Line_Color != "") sprintf("colour = '%s', ", input$Plot_Background_Line_Color) else "")
       # Remove trailing comma and close the element-function
@@ -3461,7 +3338,7 @@ server <- function(input, output, session) {
     
     ## 5.17 Panel Background Theme ####################
     # Check if theme should be adjusted
-    if (input$Panel_Background_Color != "" || input$Panel_Background_Linetype != "Gemäss Theme" 
+    if (input$Panel_Background_Color != "" || input$Panel_Background_Linetype != "theme" 
         || !is.na(input$Panel_Background_Size) || input$Panel_Background_Line_Color != "") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
@@ -3472,15 +3349,7 @@ server <- function(input, output, session) {
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
                            if (input$Panel_Background_Color != "") sprintf("fill = '%s', ", input$Panel_Background_Color) else "",
-                           if (input$Panel_Background_Linetype != "Gemäss Theme") sprintf("linetype = '%s', ",
-                                                                                          switch(input$Panel_Background_Linetype,
-                                                                                                 "Solide" = "solid", 
-                                                                                                 "Gestrichelt" = "dashed", 
-                                                                                                 "Gepunkted" = "dotted", 
-                                                                                                 "Punktgestrichelt" = "dotdash", 
-                                                                                                 "Langgestrichen" = "longdash", 
-                                                                                                 "Doppelt gestrichelt" = "twodash"
-                                                                                          )) else "",
+                           if (input$Panel_Background_Linetype != "theme") sprintf("linetype = '%s', ", input$Panel_Background_Linetype) else "",
                            if (!is.na(input$Panel_Background_Size)) sprintf("linewidth = %.1f, ", input$Panel_Background_Size) else "",
                            if (input$Panel_Background_Line_Color != "") sprintf("colour = '%s', ", input$Panel_Background_Line_Color) else "")
       # Remove trailing comma and close the element-function
@@ -3498,8 +3367,8 @@ server <- function(input, output, session) {
     
     ## 5.18 Legend-Title Theme ####################
     # Check if theme should be adjusted
-    if (input$Legend_Title_Font != "Gemäss Theme" || input$Legend_Title_Face != "Gemäss Theme" ||
-        input$Legend_Title_Color != "" || !is.na(input$Legend_Title_Size) || input$Legend_Title_Alignment != "Gemäss Theme") {
+    if (input$Legend_Title_Font != "theme" || input$Legend_Title_Face != "theme" ||
+        input$Legend_Title_Color != "" || !is.na(input$Legend_Title_Size) || input$Legend_Title_Alignment != "theme") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
@@ -3508,24 +3377,11 @@ server <- function(input, output, session) {
       theme_code <- paste0(theme_code, "legend.title = element_text(")
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
-                           if (input$Legend_Title_Font != "Gemäss Theme") sprintf("family = '%s', ", 
-                                                                                  switch(input$Legend_Title_Font,
-                                                                                         "Sans Serife" = "sans",
-                                                                                         "Serife" = "serif",
-                                                                                         "Monospace" = "mono")) else "",
-                           if (input$Legend_Title_Face != "Gemäss Theme") sprintf("face = '%s', ", 
-                                                                                  switch(input$Legend_Title_Face,
-                                                                                         "Normal" = "plain",
-                                                                                         "Fett" = "bold",
-                                                                                         "Kursiv" = "italic",
-                                                                                         "Fett & Kursiv" = "bold.italic")) else "",
+                           if (input$Legend_Title_Font != "theme") sprintf("family = '%s', ", input$Legend_Title_Font) else "",
+                           if (input$Legend_Title_Face != "theme") sprintf("face = '%s', ", input$Legend_Title_Face) else "",
                            if (!is.na(input$Legend_Title_Size)) sprintf("size = %.1f, ", input$Legend_Title_Size) else "",
                            if (input$Legend_Title_Color != "") sprintf("colour = '%s', ", input$Legend_Title_Color) else "",
-                           if (input$Legend_Title_Alignment != "Gemäss Theme") sprintf("hjust = %s, ", 
-                                                                                       switch(input$Legend_Title_Alignment,
-                                                                                              "Linksbündig" = 0,
-                                                                                              "Mittig" = 0.5,
-                                                                                              "Rechtsbündig" = 1)) else "")
+                           if (input$Legend_Title_Alignment != "theme") sprintf("hjust = %s, ", set_hjust(input$Legend_Title_Alignment)) else "")
       # Remove trailing comma and close `element_text()`
       theme_code <- sub(", $", "", theme_code)
       theme_code <- paste0(theme_code, ")")
@@ -3541,8 +3397,8 @@ server <- function(input, output, session) {
     
     ## 5.19 Legend-Text Theme ####################
     # Check if theme should be adjusted
-    if (input$Legend_Text_Font != "Gemäss Theme" || input$Legend_Text_Face != "Gemäss Theme" ||
-        input$Legend_Text_Color != "" || !is.na(input$Legend_Text_Size) || input$Legend_Text_Alignment != "Gemäss Theme") {
+    if (input$Legend_Text_Font != "theme" || input$Legend_Text_Face != "theme" ||
+        input$Legend_Text_Color != "" || !is.na(input$Legend_Text_Size) || input$Legend_Text_Alignment != "theme") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
@@ -3551,24 +3407,11 @@ server <- function(input, output, session) {
       theme_code <- paste0(theme_code, "legend.text = element_text(")
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
-                           if (input$Legend_Text_Font != "Gemäss Theme") sprintf("family = '%s', ", 
-                                                                                 switch(input$Legend_Text_Font,
-                                                                                        "Sans Serife" = "sans",
-                                                                                        "Serife" = "serif",
-                                                                                        "Monospace" = "mono")) else "",
-                           if (input$Legend_Text_Face != "Gemäss Theme") sprintf("face = '%s', ", 
-                                                                                 switch(input$Legend_Text_Face,
-                                                                                        "Normal" = "plain",
-                                                                                        "Fett" = "bold",
-                                                                                        "Kursiv" = "italic",
-                                                                                        "Fett & Kursiv" = "bold.italic")) else "",
+                           if (input$Legend_Text_Font != "theme") sprintf("family = '%s', ", input$Legend_Text_Font) else "",
+                           if (input$Legend_Text_Face != "theme") sprintf("face = '%s', ", input$Legend_Text_Face) else "",
                            if (!is.na(input$Legend_Text_Size)) sprintf("size = %.1f, ", input$Legend_Text_Size) else "",
                            if (input$Legend_Text_Color != "") sprintf("colour = '%s', ", input$Legend_Text_Color) else "",
-                           if (input$Legend_Text_Alignment != "Gemäss Theme") sprintf("hjust = %s, ", 
-                                                                                      switch(input$Legend_Text_Alignment,
-                                                                                             "Linksbündig" = 0,
-                                                                                             "Mittig" = 0.5,
-                                                                                             "Rechtsbündig" = 1)) else "")
+                           if (input$Legend_Text_Alignment != "theme") sprintf("hjust = %s, ", set_hjust(input$Legend_Text_Alignment)) else "")
       # Remove trailing comma and close `element_text()`
       theme_code <- sub(", $", "", theme_code)
       theme_code <- paste0(theme_code, ")")
@@ -3584,7 +3427,7 @@ server <- function(input, output, session) {
     
     ## 5.20 Legend Background Theme ####################
     # Check if theme should be adjusted
-    if (input$Legend_Background_Color != "" || input$Legend_Background_Linetype != "Gemäss Theme" 
+    if (input$Legend_Background_Color != "" || input$Legend_Background_Linetype != "theme" 
         || !is.na(input$Legend_Background_Size) || input$Legend_Background_Line_Color != "") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
@@ -3595,15 +3438,7 @@ server <- function(input, output, session) {
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
                            if (input$Legend_Background_Color != "") sprintf("fill = '%s', ", input$Legend_Background_Color) else "",
-                           if (input$Legend_Background_Linetype != "Gemäss Theme") sprintf("linetype = '%s', ",
-                                                                                           switch(input$Legend_Background_Linetype,
-                                                                                                  "Solide" = "solid", 
-                                                                                                  "Gestrichelt" = "dashed", 
-                                                                                                  "Gepunkted" = "dotted", 
-                                                                                                  "Punktgestrichelt" = "dotdash", 
-                                                                                                  "Langgestrichen" = "longdash", 
-                                                                                                  "Doppelt gestrichelt" = "twodash"
-                                                                                           )) else "",
+                           if (input$Legend_Background_Linetype != "theme") sprintf("linetype = '%s', ", input$Legend_Background_Linetype) else "",
                            if (!is.na(input$Legend_Background_Size)) sprintf("linewidth = %.1f, ", input$Legend_Background_Size) else "",
                            if (input$Legend_Background_Line_Color != "") sprintf("colour = '%s', ", input$Legend_Background_Line_Color) else "")
       # Remove trailing comma and close the element-function
@@ -3621,66 +3456,46 @@ server <- function(input, output, session) {
     
     ## 5.21 Legend Options Theme ####################
     # Check if legend position should be adjusted
-    if (input$Legend_Position != "Gemäss Theme"){
+    if (input$Legend_Position != "theme"){
       if (theme_code!=""){
         # Create new Line in Theme-Code if needed
         theme_code <- paste0(theme_code, ",\n        ")
       }
       # Set start of code for legend.position
-      theme_code <- paste0(theme_code, sprintf("legend.position = '%s'",
-                                               switch(input$Legend_Position,
-                                                      "Keine" = "none", 
-                                                      "Rechts" = "right", 
-                                                      "Unten" = "bottom", 
-                                                      "Links" = "left", 
-                                                      "Oben" = "top", 
-                                                      "Im Plot" = "inside", ")")))
+      theme_code <- paste0(theme_code, sprintf("legend.position = '%s'", input$Legend_Position))
     }
     
     
     # Check if Legend_Title_Position position should be adjusted
-    if (input$Legend_Title_Position != "Gemäss Theme"){
+    if (input$Legend_Title_Position != "theme"){
       if (theme_code!=""){
         # Create new Line in Theme-Code if needed
         theme_code <- paste0(theme_code, ",\n        ")
       }
       # Set start of code for legend.title.position
-      theme_code <- paste0(theme_code, sprintf("legend.title.position = '%s'",
-                                               switch(input$Legend_Title_Position,
-                                                      "Oben" = "top", 
-                                                      "Rechts" = "right", 
-                                                      "Unten" = "bottom", 
-                                                      "Links" = "left", ")")))
+      theme_code <- paste0(theme_code, sprintf("legend.title.position = '%s'", input$Legend_Title_Position))
     }
     
     
     # Check if Legend_Text_Position should be adjusted
-    if (input$Legend_Text_Position != "Gemäss Theme"){
+    if (input$Legend_Text_Position != "theme"){
       if (theme_code!=""){
         # Create new Line in Theme-Code if needed
         theme_code <- paste0(theme_code, ",\n        ")
       }
       # Set start of code for legend.text.position
-      theme_code <- paste0(theme_code, sprintf("legend.text.position = '%s'",
-                                               switch(input$Legend_Text_Position,
-                                                      "Oben" = "top", 
-                                                      "Rechts" = "right", 
-                                                      "Unten" = "bottom", 
-                                                      "Links" = "left", ")")))
+      theme_code <- paste0(theme_code, sprintf("legend.text.position = '%s'", input$Legend_Text_Position))
     }
     
     
     # Check if Legend_Text_Direction should be adjusted
-    if (input$Legend_Text_Direction != "Gemäss Theme"){
+    if (input$Legend_Text_Direction != "theme"){
       if (theme_code!=""){
         # Create new Line in Theme-Code if needed
         theme_code <- paste0(theme_code, ",\n        ")
       }
       # Create code for legend.direction
-      theme_code <- paste0(theme_code, sprintf("legend.direction = '%s'",
-                                               switch(input$Legend_Text_Direction,
-                                                      "Vertikal" = "vertical",
-                                                      "Horizontal" = "horizontal", ")")))
+      theme_code <- paste0(theme_code, sprintf("legend.direction = '%s'", input$Legend_Text_Direction))
     }
     
     
@@ -3749,7 +3564,7 @@ server <- function(input, output, session) {
     
     ## 5.22 Facet-Row Background Theme ####################
     # Check if theme should be adjusted
-    if (input$Stripe_X_Color != "" || input$Stripe_X_Linetype != "Gemäss Theme" 
+    if (input$Stripe_X_Color != "" || input$Stripe_X_Linetype != "theme" 
         || !is.na(input$Stripe_X_Size) || input$Stripe_X_Line_Color != "") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
@@ -3760,16 +3575,7 @@ server <- function(input, output, session) {
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
                            if (input$Stripe_X_Color != "") sprintf("fill = '%s', ", input$Stripe_X_Color) else "",
-                           if (input$Stripe_X_Linetype != "Gemäss Theme") sprintf("linetype = '%s', ",
-                                                                                  switch(input$Stripe_X_Linetype,
-                                                                                         "Keine" = "blank", 
-                                                                                         "Solide" = "solid", 
-                                                                                         "Gestrichelt" = "dashed", 
-                                                                                         "Gepunkted" = "dotted", 
-                                                                                         "Punktgestrichelt" = "dotdash", 
-                                                                                         "Langgestrichen" = "longdash", 
-                                                                                         "Doppelt gestrichelt" = "twodash"
-                                                                                  )) else "",
+                           if (input$Stripe_X_Linetype != "theme") sprintf("linetype = '%s', ", input$Stripe_X_Linetype) else "",
                            if (!is.na(input$Stripe_X_Size)) sprintf("linewidth = %.1f, ", input$Stripe_X_Size) else "",
                            if (input$Stripe_X_Line_Color != "") sprintf("colour = '%s', ", input$Stripe_X_Line_Color) else "")
       # Remove trailing comma and close the element-function
@@ -3787,7 +3593,7 @@ server <- function(input, output, session) {
     
     ## 5.23 Facet-Column Background Theme ####################
     # Check if theme should be adjusted
-    if (input$Stripe_Y_Color != "" || input$Stripe_Y_Linetype != "Gemäss Theme" 
+    if (input$Stripe_Y_Color != "" || input$Stripe_Y_Linetype != "theme" 
         || !is.na(input$Stripe_Y_Size) || input$Stripe_Y_Line_Color != "") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
@@ -3798,16 +3604,7 @@ server <- function(input, output, session) {
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
                            if (input$Stripe_Y_Color != "") sprintf("fill = '%s', ", input$Stripe_Y_Color) else "",
-                           if (input$Stripe_Y_Linetype != "Gemäss Theme") sprintf("linetype = '%s', ",
-                                                                                  switch(input$Stripe_Y_Linetype,
-                                                                                         "Keine" = "blank",
-                                                                                         "Solide" = "solid", 
-                                                                                         "Gestrichelt" = "dashed", 
-                                                                                         "Gepunkted" = "dotted", 
-                                                                                         "Punktgestrichelt" = "dotdash", 
-                                                                                         "Langgestrichen" = "longdash", 
-                                                                                         "Doppelt gestrichelt" = "twodash"
-                                                                                  )) else "",
+                           if (input$Stripe_Y_Linetype != "theme") sprintf("linetype = '%s', ", input$Stripe_Y_Linetype) else "",
                            if (!is.na(input$Stripe_Y_Size)) sprintf("linewidth = %.1f, ", input$Stripe_Y_Size) else "",
                            if (input$Stripe_Y_Line_Color != "") sprintf("colour = '%s', ", input$Stripe_Y_Line_Color) else "")
       # Remove trailing comma and close the element-function
@@ -3825,8 +3622,8 @@ server <- function(input, output, session) {
     
     ## 5.24 Facet-Row Text Theme ####################
     # Check if theme should be adjusted
-    if (input$Stripe_X_Font != "Gemäss Theme" || input$Stripe_X_Face != "Gemäss Theme" ||
-        input$Stripe_X_Textcolor != "" || !is.na(input$Stripe_X_Textsize) || input$Stripe_X_Alignment != "Gemäss Theme") {
+    if (input$Stripe_X_Font != "theme" || input$Stripe_X_Face != "theme" ||
+        input$Stripe_X_Textcolor != "" || !is.na(input$Stripe_X_Textsize) || input$Stripe_X_Alignment != "theme") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
@@ -3835,24 +3632,11 @@ server <- function(input, output, session) {
       theme_code <- paste0(theme_code, "strip.text.x = element_text(")
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
-                           if (input$Stripe_X_Font != "Gemäss Theme") sprintf("family = '%s', ", 
-                                                                              switch(input$Stripe_X_Font,
-                                                                                     "Sans Serife" = "sans",
-                                                                                     "Serife" = "serif",
-                                                                                     "Monospace" = "mono")) else "",
-                           if (input$Stripe_X_Face != "Gemäss Theme") sprintf("face = '%s', ", 
-                                                                              switch(input$Stripe_X_Face,
-                                                                                     "Normal" = "plain",
-                                                                                     "Fett" = "bold",
-                                                                                     "Kursiv" = "italic",
-                                                                                     "Fett & Kursiv" = "bold.italic")) else "",
+                           if (input$Stripe_X_Font != "theme") sprintf("family = '%s', ", input$Stripe_X_Font) else "",
+                           if (input$Stripe_X_Face != "theme") sprintf("face = '%s', ", input$Stripe_X_Face) else "",
                            if (!is.na(input$Stripe_X_Textsize)) sprintf("size = %.1f, ", input$Stripe_X_Textsize) else "",
                            if (input$Stripe_X_Textcolor != "") sprintf("colour = '%s', ", input$Stripe_X_Textcolor) else "",
-                           if (input$Stripe_X_Alignment != "Gemäss Theme") sprintf("hjust = %s, ", 
-                                                                                   switch(input$Stripe_X_Alignment,
-                                                                                          "Linksbündig" = 0,
-                                                                                          "Mittig" = 0.5,
-                                                                                          "Rechtsbündig" = 1)) else "")
+                           if (input$Stripe_X_Alignment != "theme") sprintf("hjust = %s, ", set_hjust(input$Stripe_X_Alignment)) else "")
       # Remove trailing comma and close `element_text()`
       theme_code <- sub(", $", "", theme_code)
       theme_code <- paste0(theme_code, ")")
@@ -3868,8 +3652,8 @@ server <- function(input, output, session) {
     
     ## 5.25 Facet-Column Theme ####################
     # Check if theme should be adjusted
-    if (input$Stripe_Y_Font != "Gemäss Theme" || input$Stripe_Y_Face != "Gemäss Theme" ||
-        input$Stripe_Y_Textcolor != "" || !is.na(input$Stripe_Y_Textsize) || input$Stripe_Y_Alignment != "Gemäss Theme") {
+    if (input$Stripe_Y_Font != "theme" || input$Stripe_Y_Face != "theme" ||
+        input$Stripe_Y_Textcolor != "" || !is.na(input$Stripe_Y_Textsize) || input$Stripe_Y_Alignment != "theme") {
       # Create new Line in Theme-Code if needed
       if (theme_code!=""){
         theme_code <- paste0(theme_code, ",\n        ")
@@ -3878,24 +3662,11 @@ server <- function(input, output, session) {
       theme_code <- paste0(theme_code, "strip.text.y = element_text(")
       # Paste theme settings from UI
       theme_code <- paste0(theme_code,
-                           if (input$Stripe_Y_Font != "Gemäss Theme") sprintf("family = '%s', ", 
-                                                                              switch(input$Stripe_Y_Font,
-                                                                                     "Sans Serife" = "sans",
-                                                                                     "Serife" = "serif",
-                                                                                     "Monospace" = "mono")) else "",
-                           if (input$Stripe_Y_Face != "Gemäss Theme") sprintf("face = '%s', ", 
-                                                                              switch(input$Stripe_Y_Face,
-                                                                                     "Normal" = "plain",
-                                                                                     "Fett" = "bold",
-                                                                                     "Kursiv" = "italic",
-                                                                                     "Fett & Kursiv" = "bold.italic")) else "",
+                           if (input$Stripe_Y_Font != "theme") sprintf("family = '%s', ", input$Stripe_Y_Font) else "",
+                           if (input$Stripe_Y_Face != "theme") sprintf("face = '%s', ", input$Stripe_Y_Face) else "",
                            if (!is.na(input$Stripe_Y_Textsize)) sprintf("size = %.1f, ", input$Stripe_Y_Textsize) else "",
                            if (input$Stripe_Y_Textcolor != "") sprintf("colour = '%s', ", input$Stripe_Y_Textcolor) else "",
-                           if (input$Stripe_Y_Alignment != "Gemäss Theme") sprintf("hjust = %s, ", 
-                                                                                   switch(input$Stripe_Y_Alignment,
-                                                                                          "Linksbündig" = 0,
-                                                                                          "Mittig" = 0.5,
-                                                                                          "Rechtsbündig" = 1)) else "")
+                           if (input$Stripe_Y_Alignment != "theme") sprintf("hjust = %s, ", set_hjust(input$Stripe_Y_Alignment)) else "")
       # Remove trailing comma and close `element_text()`
       theme_code <- sub(", $", "", theme_code)
       theme_code <- paste0(theme_code, ")")
@@ -4328,20 +4099,7 @@ server <- function(input, output, session) {
   observeEvent(input$language, {
     req(input$language)
     i18n$set_translation_language(if (!is.null(input$language)) input$language else "en")
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    ## 11.2 Define Helper-Functions for Dropdown-Options ####################
-    LINETYPES <- c("Solide","Gestrichelt","Gepunkted","Punktgestrichelt","Langgestrichen","Doppelt gestrichelt")
-    ERRTYPES  <- c("Keiner","Standardabweichung","Konfidenzintervall","Standardfehler")
-    TARGETS   <- c("Füllung","Linien","Füllung und Linien")
-    
+
     
     
     
@@ -4481,33 +4239,27 @@ server <- function(input, output, session) {
     updateSelectInput(
       session, "Color_Palette",
       label    = tr("options.palette.select"),
+      choices = color_palette_choices(),
       selected = input$Color_Palette
     )    
     updateSelectInput(session, "color_palette_target",
                       label   = tr("options.palette.apply_to"),
-                      choices = setNames(TARGETS, c(tr("options.palette.target.fill"),
-                                                    tr("options.palette.target.line"),
-                                                    tr("options.palette.target.both"))),
+                      choices = palette_target_choices(),
                       selected = input$color_palette_target
     )
     updateSelectInput(session, "error_type",
                       label   = tr("options.errorbar.unit"),
-                      choices = setNames(ERRTYPES, c(tr("options.errorbar.none"),
-                                                     tr("options.errorbar.sd"),
-                                                     tr("options.errorbar.ci"),
-                                                     tr("options.errorbar.se"))),
+                      choices = error_type_choices(),
                       selected = input$error_type
     )
     updateSelectInput(session, "lineplot_line_type",
                       label   = tr("options.linetype"),
-                      choices = setNames(LINETYPES, c(tr("options.linetype.solid"), tr("options.linetype.dashed"), tr("options.linetype.dotted"),
-                                                      tr("options.linetype.pointdash"), tr("options.linetype.longdash"), tr("options.linetype.twodash"))),
+                      choices = linetype_choices(),
                       selected = input$lineplot_line_type
     )
     updateSelectInput(session, "scater_line_type",
                       label   = tr("options.linetype"),
-                      choices = setNames(LINETYPES, c(tr("options.linetype.solid"), tr("options.linetype.dashed"), tr("options.linetype.dotted"),
-                                                      tr("options.linetype.pointdash"), tr("options.linetype.longdash"), tr("options.linetype.twodash"))),
+                      choices = linetype_choices(),
                       selected = input$scater_line_type
     )
     updateNumericInput(
@@ -4704,7 +4456,7 @@ server <- function(input, output, session) {
                  "Axis_X_Text_Face", "Axis_Y_Text_Face", "Legend_Title_Face", "Legend_Text_Face",
                  "Stripe_X_Face", "Stripe_Y_Face")) {
       # Update the respective Input
-      updateSelectInput(session, id, label = tr("label.face"), choices = font_choices(), selected = input[[id]])
+      updateSelectInput(session, id, label = tr("label.face"), choices = face_choices(), selected = input[[id]])
     }
     # For all Color-Settings
     for (id in c("Title_Color","Subtitle_Color","X_Axis_Title_Color","Y_Axis_Title_Color",
@@ -4726,8 +4478,8 @@ server <- function(input, output, session) {
       updateNumericInput(session, id, label = tr("label.rotation"))
     }
     # For all Text-Alignment Settings
-    for (id in c("Title_Alignment","Subtitle_Alignment","X_Axis_Title_Face","Y_Axis_Title_Face",
-                 "X_Axis_Title_Alignment", "Y_Axis_Title_Alignment", "Legend_Title_Alignment", "Legend_Text_Alignment",
+    for (id in c("Title_Alignment","Subtitle_Alignment","X_Axis_Title_Alignment", "Y_Axis_Title_Alignment", 
+                 "Legend_Title_Alignment", "Legend_Text_Alignment",
                  "Stripe_X_Alignment", "Stripe_Y_Alignment")) {
       # Update the respective Input
       updateSelectInput(session, id, label = tr("label.align"), choices = align_h_choices(), selected = input[[id]])
@@ -4752,7 +4504,7 @@ server <- function(input, output, session) {
     } 
     # For all Linewidth-Settings
     for (id in c("Axis_X_Size","Axis_Y_Size","Axis_X_Ticks_Size","Axis_Y_Ticks_Size",
-                 "X_Axis_Title_Alignment", "Major_Grid_Y_Size", "Minor_Grid_X_Size", "Minor_Grid_Y_Size",
+                 "Major_Grid_Y_Size", "Major_Grid_X_Size","Minor_Grid_X_Size", "Minor_Grid_Y_Size",
                  "Plot_Background_Size", "Panel_Background_Size", "Legend_Background_Size", 
                  "Stripe_X_Size", "Stripe_Y_Size")) {
       # Update the respective Input
@@ -4768,8 +4520,7 @@ server <- function(input, output, session) {
     } 
     # For all Background-Color Settings
     for (id in c("Plot_Background_Color","Panel_Background_Color","Legend_Background_Color",
-                 "Stripe_X_Color", "Stripe_Y_Color", "Y_Axis_Title_Alignment", "Legend_Title_Alignment", "Legend_Text_Alignment",
-                 "Stripe_X_Alignment", "Stripe_Y_Alignment")) {
+                 "Stripe_X_Color", "Stripe_Y_Color")) {
       # Update the respective Input
       updateTextInput(session, id, label = tr("options.background.color"), placeholder = tr("placeholder.color"))
     } 

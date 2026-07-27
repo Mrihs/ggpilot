@@ -203,6 +203,8 @@ label.align.v,Vertical Alignment,Vertikale Ausrichtung
 
 label.rotation,Rotation,Rotation
 
+options.palette.theme,Theme Default,Gemäss Theme
+options.palette.custom,Set Custom Color Palette,Eigene Farbpalette definieren
 
 
 
