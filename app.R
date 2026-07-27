@@ -895,7 +895,7 @@ ui <- tagList(
                                                  title = BSCollapseArrow(tr("options.theme.title"), 
                                                                          id = "opt_theme_title"),
                                                  # Set CSS class
-                                                 div(class = ".collapse_panel-settings",
+                                                 div(class = "collapse_panel-settings",
                                                      # Create dropdown for thmes
                                                      selectInput(inputId = "plot_theme", label = "", 
                                                                  choices = c("Bw", "Classic", "Gray", "Linedraw", "Light", "Dark", 
@@ -918,7 +918,7 @@ ui <- tagList(
                                                                   title = BSCollapseArrow(tr("options.palette.title"), 
                                                                                           id = "opt_palette_title"),
                                                                   # Set CSS class
-                                                                  div(class = ".collapse_panel-settings",
+                                                                  div(class = "collapse_panel-settings",
                                                                       # Create dropdown for color palettes
                                                                       selectInput(inputId = "Color_Palette", 
                                                                                   label = tr("options.palette.select"), 
@@ -969,7 +969,7 @@ ui <- tagList(
                                                  title = BSCollapseArrow(tr("options.plotsize.title"), 
                                                                          id = "options_plotsize_title"),
                                                  # Set CSS class
-                                                 div(class = ".collapse_panel-settings",
+                                                 div(class = "collapse_panel-settings",
                                                      # Create a column
                                                      column(6,
                                                             # Create Input to define plot width
@@ -995,7 +995,7 @@ ui <- tagList(
                                                  title = BSCollapseArrow(tr("options.range.title"), 
                                                                          id = "opt_range_title"),
                                                  # Set CSS class
-                                                 div(class = ".collapse_panel-settings",
+                                                 div(class = "collapse_panel-settings",
                                                      # Set a HTML header for the x-axis range text
                                                      HTML(sprintf('<label class="control-label"><span id="opt_xaxis_lbl">%s</span></label>', tr("options.range.xaxis"))),
                                                      # Create container
@@ -1059,7 +1059,7 @@ ui <- tagList(
                                                                   title = BSCollapseArrow(text = tr("options.grouping.space"), 
                                                                                           id = "options_grouping_space"),
                                                                   # Create container
-                                                                  div(class = ".collapse_panel-settings",
+                                                                  div(class = "collapse_panel-settings",
                                                                       # Create input to define dodge value
                                                                       numericInput(inputId = "dodge_value", 
                                                                                    label = tr("options.dodge.value"), 
@@ -1078,7 +1078,7 @@ ui <- tagList(
                                                                   title = BSCollapseArrow(tr("options.barplot"), 
                                                                                           id = "options_barplot"),
                                                                   # Create container
-                                                                  div(class = ".collapse_panel-settings",
+                                                                  div(class = "collapse_panel-settings",
                                                                       # Create input to define width of error bars
                                                                       numericInput(inputId = "barplot_width", 
                                                                                    tr("options.barplot.width"), 
@@ -1097,7 +1097,7 @@ ui <- tagList(
                                                                   title = BSCollapseArrow(tr("options.lineplot"), 
                                                                                           id = "options_lineplot"),
                                                                   # Create container
-                                                                  div(class = ".collapse_panel-settings",
+                                                                  div(class = "collapse_panel-settings",
                                                                       # Create dropdown to select linetype of line-plots
                                                                       selectInput(inputId = "lineplot_line_type", 
                                                                                   label = tr("options.linetype"), 
@@ -1121,7 +1121,7 @@ ui <- tagList(
                                                                   title = BSCollapseArrow(tr("options.errorbar"), 
                                                                                           id = "options_errorbars"),
                                                                   # Create container
-                                                                  div(class = ".collapse_panel-settings",
+                                                                  div(class = "collapse_panel-settings",
                                                                       # Create dropdown to select unit of error-bars
                                                                       selectInput(inputId = "error_type", 
                                                                                   label = tr("options.errorbar.unit"),
@@ -1153,7 +1153,7 @@ ui <- tagList(
                                                                   title = BSCollapseArrow(tr("options.scatterplot"), 
                                                                                           id = "options_scatterplot"),
                                                                   # Create container
-                                                                  div(class = ".collapse_panel-settings",
+                                                                  div(class = "collapse_panel-settings",
                                                                       # Create numeric input to set size of points in scatterplot
                                                                       numericInput(inputId = "scatterpoint_size", 
                                                                                    label = tr("options.scatterpoint.size"),
@@ -1246,7 +1246,7 @@ ui <- tagList(
                                                      bsCollapse(id = "collapse_title_options", multiple = FALSE, open = NULL,
                                                                 bsCollapsePanel(
                                                                   title = BSCollapseArrow(tr("layout.collapse.header"), id = "layout_collapse_header"),
-                                                                  div(class = ".collapse_panel-settings",
+                                                                  div(class = "collapse_panel-settings",
                                                                       column(6,
                                                                              h3(span(id = "layout_h3_title", tr("layout.h3.title"))),
                                                                              # Layout-Options for the Title
@@ -1273,7 +1273,7 @@ ui <- tagList(
                                     bsCollapse(id = "collapse_axis_title_options", multiple = FALSE, open = NULL,
                                                bsCollapsePanel(
                                                  title = BSCollapseArrow(tr("layout.collapse.axis.title"), id = "layout_collapse_axis_title"),
-                                                 div(class = ".collapse_panel-settings", 
+                                                 div(class = "collapse_panel-settings", 
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_title_xaxis", tr("layout.h3.xaxis"))),
@@ -1301,7 +1301,7 @@ ui <- tagList(
                                     bsCollapse(id = "collapse_axis_text_options", multiple = FALSE, open = NULL,
                                                bsCollapsePanel(
                                                  title = BSCollapseArrow(tr("layout.collapse.axis.text"), id = "layout_collapse_axis_text"),
-                                                 div(class = ".collapse_panel-settings",
+                                                 div(class = "collapse_panel-settings",
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_xaxis_text", tr("layout.h3.xaxis"))),
@@ -1333,7 +1333,7 @@ ui <- tagList(
                                     bsCollapse(id = "collapse_axis_line_options", multiple = FALSE, open = NULL,
                                                bsCollapsePanel(
                                                  title = BSCollapseArrow(tr("layout.collapse.axis.lines"), id = "layout_collapse_axis_lines"),
-                                                 div(class = ".collapse_panel-settings",
+                                                 div(class = "collapse_panel-settings",
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_xaxis_lines", tr("layout.h3.xaxis"))),
@@ -1355,7 +1355,7 @@ ui <- tagList(
                                     bsCollapse(id = "collapse_axis_ticks_options", multiple = FALSE, open = NULL,
                                                bsCollapsePanel(
                                                  title = BSCollapseArrow(tr("layout.collapse.axis.ticks"), id = "layout_collapse_axis_ticks"),
-                                                 div(class = ".collapse_panel-settings",
+                                                 div(class = "collapse_panel-settings",
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_xaxis_ticks", tr("layout.h3.xaxis"))),
@@ -1379,7 +1379,7 @@ ui <- tagList(
                                     bsCollapse(id = "collapse_major_grid_options", multiple = FALSE, open = NULL,
                                                bsCollapsePanel(
                                                  title = BSCollapseArrow(tr("layout.collapse.major.grid"), id = "layout_collapse_major_grid"),
-                                                 div(class = ".collapse_panel-settings",
+                                                 div(class = "collapse_panel-settings",
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_xaxis_major_grid", tr("layout.h3.xaxis"))),
@@ -1401,7 +1401,7 @@ ui <- tagList(
                                     bsCollapse(id = "collapse_minor_grid_options", multiple = FALSE, open = NULL,
                                                bsCollapsePanel(
                                                  title = BSCollapseArrow(tr("layout.collapse.minor.grid"), id = "layout_collapse_minor_grid"),
-                                                 div(class = ".collapse_panel-settings",
+                                                 div(class = "collapse_panel-settings",
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_xaxis_minor_grid", tr("layout.h3.xaxis"))),
@@ -1423,7 +1423,7 @@ ui <- tagList(
                                     bsCollapse(id = "collapse_background_options", multiple = FALSE, open = NULL,
                                                bsCollapsePanel(
                                                  title = BSCollapseArrow(tr("layout.collapse.background"), id = "layout_collapse_background"),
-                                                 div(class = ".collapse_panel-settings",
+                                                 div(class = "collapse_panel-settings",
                                                      # Create a column
                                                      column(6,
                                                             h3(span(id = "layout_h3_plot", tr("layout.h3.plot"))),
@@ -1449,7 +1449,7 @@ ui <- tagList(
                                                      bsCollapse(id = "collapse_legend_options", multiple = FALSE, open = NULL,
                                                                 bsCollapsePanel(
                                                                   title = BSCollapseArrow(tr("layout.collapse.legend"), id = "layout_collapse_legend"),
-                                                                  div(class = ".collapse_panel-settings",
+                                                                  div(class = "collapse_panel-settings",
                                                                       # Crate a column
                                                                       column(6,
                                                                              h3(span(id = "layout_h3_legend_title", tr("layout.h3.legend.title"))),
@@ -1477,7 +1477,7 @@ ui <- tagList(
                                                      bsCollapse(id = "collapselegend_background_options", multiple = FALSE, open = NULL,
                                                                 bsCollapsePanel(
                                                                   title = BSCollapseArrow(tr("layout.collapse.legend.background"), id = "layout_collapse_legend_background"),
-                                                                  div(class = ".collapse_panel-settings",
+                                                                  div(class = "collapse_panel-settings",
                                                                       # Create a column
                                                                       column(6,
                                                                              h3(span(id = "layout_h3_legend_box", tr("layout.h3.legend.box"))),
@@ -1493,7 +1493,7 @@ ui <- tagList(
                                                      bsCollapse(id = "collapse_legend_position_options", multiple = FALSE, open = NULL,
                                                                 bsCollapsePanel(
                                                                   title = BSCollapseArrow(tr("layout.collapse.legend.options"), id = "layout_collapse_legend_options"),
-                                                                  div(class = ".collapse_panel-settings",
+                                                                  div(class = "collapse_panel-settings",
                                                                       # Create a column
                                                                       column(6,
                                                                              h3(span(id = "layout_h3_arrangement", tr("layout.h3.arrangement"))),
@@ -1520,7 +1520,7 @@ ui <- tagList(
                                                      bsCollapse(id = "collapse_grid_options", multiple = FALSE, open = NULL,
                                                                 bsCollapsePanel(
                                                                   title = BSCollapseArrow(tr("layout.collapse.facets.background"), id = "layout_collapse_facets_background"),
-                                                                  div(class = ".collapse_panel-settings",
+                                                                  div(class = "collapse_panel-settings",
                                                                       # Create a column
                                                                       column(6,
                                                                              h3(span(id = "layout_h3_columns_facets", tr("layout.h3.columns"))),
@@ -1544,7 +1544,7 @@ ui <- tagList(
                                                      bsCollapse(id = "collapse_grid_text_options", multiple = FALSE, open = NULL,
                                                                 bsCollapsePanel(
                                                                   title = BSCollapseArrow(tr("layout.collapse.facets.text"), id = "layout_collapse_facets_text"),
-                                                                  div(class = ".collapse_panel-settings",
+                                                                  div(class = "collapse_panel-settings",
                                                                       # Create a column
                                                                       column(6,
                                                                              h3(span(id = "layout_h3_columns_facets_text", tr("layout.h3.columns"))),
