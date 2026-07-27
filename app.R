@@ -1280,10 +1280,10 @@ ui <- tagList(
                                                      column(6,
                                                             h3(span(id = "layout_h3_yaxis_text", tr("layout.h3.yaxis"))),
                                                             # Text-Input for the Y-Axis Label
-                                                            selectInput(inputId = "Axis_Y_Text_Font", label = "Schriftart", choices = c("Gemäss Theme", "Sans Serife", "Serife", "Monospace"), selected = "Gemäss Theme"),
-                                                            selectInput(inputId = "Axis_Y_Text_Face", label = "Formatierung", choices = c("Gemäss Theme", "Normal", "Fett", "Kursiv", "Fett & Kursiv"), selected = "Gemäss Theme"),
-                                                            textInput(inputId = "Axis_Y_Text_Color", label = "Farbe", value = "", placeholder = "Farbe eingeben zum Anpassen"),
-                                                            numericInput(inputId = "Axis_Y_Text_Size", label = "Grösse", min = 0, max = 96, step = 0.1, value = NA),
+                                                            selectInput(inputId = "Axis_Y_Text_Font", label = tr("label.font"), choices = font_choices(), selected = "Gemäss Theme"),
+                                                            selectInput(inputId = "Axis_Y_Text_Face", label = tr("label.face"), choices = face_choices(), selected = "Gemäss Theme"),
+                                                            textInput(inputId = "Axis_Y_Text_Color", label = tr("label.color"), value = "", placeholder = tr("placeholder.color")),
+                                                            numericInput(inputId = "Axis_Y_Text_Size", label = tr("label.size"), min = 0, max = 96, step = 0.1, value = NA),
                                                             numericInput(inputId = "Axis_Y_Text_Rotation", label = tr("label.rotation"), min = 0, max = 360, step = 1, value = NA),
                                                             selectInput(inputId = "Axis_Y_Text_H_Alignment", label = tr("label.align.h"), choices = align_h_choices(), selected = "Gemäss Theme"),
                                                             selectInput(inputId = "Axis_Y_Text_V_Alignment", label = tr("label.align.v"), choices = align_v_choices(), selected = "Gemäss Theme")
@@ -4714,8 +4714,8 @@ server <- function(input, output, session) {
       updateTextInput(session, id, label = tr("label.color"), placeholder = tr("placeholder.color"))
     }
     # For all Text-Size Settings
-    for (id in c("Title_Size","Subtitle_Size","X_Axis_Title_Color","Y_Axis_Title_Color",
-                 "X_Axis_Title_Size", "Y_Axis_Title_Size", "Axis_X_Text_Size", "Axis_Y_Text_Size", "Legend_Title_Size", "Legend_Text_Size",
+    for (id in c("Title_Size","Subtitle_Size", "X_Axis_Title_Size", "Y_Axis_Title_Size", 
+                 "Axis_X_Text_Size", "Axis_Y_Text_Size", "Legend_Title_Size", "Legend_Text_Size",
                  "Stripe_X_Textsize", "Stripe_Y_Textsize")) { 
       # Update the respective Input
       updateNumericInput(session, id, label = tr("label.size"))
